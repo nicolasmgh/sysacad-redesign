@@ -25,7 +25,7 @@ const recargarPestanas = async () => {
 };
 
 // ---------- Actualizaciones ----------
-const DIA = 24 * 60 * 60 * 1000;
+const INTERVALO = 12 * 60;   // minutos entre chequeos de versión
 const mayor = (a, b) => {
   const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
@@ -48,7 +48,7 @@ const versionPublicada = async () => {
 const chequear = async (forzar = false) => {
   if (SX_REPO.startsWith("USUARIO/")) return false;      // repo sin configurar
   const { sxReleaseFecha = 0 } = await chrome.storage.local.get("sxReleaseFecha");
-  if (!forzar && Date.now() - sxReleaseFecha < DIA) { await actualizarBadge(); return true; }
+  if (!forzar && Date.now() - sxReleaseFecha < INTERVALO * 60 * 1000) { await actualizarBadge(); return true; }
   let ok = false;
   try {
     await chrome.storage.local.set({ sxRelease: await versionPublicada(), sxReleaseFecha: Date.now() });
@@ -65,7 +65,7 @@ chrome.runtime.onInstalled.addListener(async () => {
   // Mismo criterio con el modo oscuro mientras no esté terminado
   if (!SX_OSCURO_LISTO) await chrome.storage.local.set({ sxModo: "claro" });
   await registrar();
-  chrome.alarms.create("sx-actualizacion", { periodInMinutes: 24 * 60 });
+  chrome.alarms.create("sx-actualizacion", { periodInMinutes: INTERVALO });
   chequear();
 });
 chrome.runtime.onStartup.addListener(() => { registrar(); chequear(); });
