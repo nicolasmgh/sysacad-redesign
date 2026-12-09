@@ -11,12 +11,15 @@ const SX_CS = {
   persistAcrossSessions: true,
 };
 
-const registrar = async () => {
+// Las llamadas se encolan: si dos se pisan (instalación + arranque, o el interruptor tocado rápido),
+// ambas ven "no registrado" y la segunda falla con "Duplicate script ID".
+let cola = Promise.resolve();
+const registrar = () => (cola = cola.then(async () => {
   const { sxActivo = true } = await chrome.storage.local.get("sxActivo");
   const ya = await chrome.scripting.getRegisteredContentScripts({ ids: [SX_CS.id] });
   if (ya.length) await chrome.scripting.unregisterContentScripts({ ids: [SX_CS.id] });
   if (sxActivo) await chrome.scripting.registerContentScripts([SX_CS]);
-};
+}).catch((e) => console.warn("[SYSACAD] registro de scripts:", e.message)));
 
 // Recarga las pestañas abiertas del SYSACAD (al activar/desactivar)
 const recargarPestanas = async () => {
