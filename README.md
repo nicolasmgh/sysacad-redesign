@@ -2,8 +2,8 @@
 
 Extensión para navegadores basados en Chromium que cambia el diseño del SYSACAD de la UTN Facultad Regional Delta ([autogestion.frd.utn.edu.ar](https://autogestion.frd.utn.edu.ar)).
 
->[!IMPORTANT]
->Sólo se cambia la apariencia. Los formularios, los datos y el funcionamiento siguen dependiendo del sitio original.
+> [!IMPORTANT]
+> Sólo se cambia la apariencia. Los formularios, los datos y el funcionamiento siguen dependiendo del sitio original.
 
 ## Funciones
 
@@ -17,40 +17,40 @@ Para la correcta instalación de la extensión se debe:
 
 1. Descargar el `.zip` del [último release](https://github.com/nicolasmgh/sysacad-redesign/releases/latest).
 
-   ![Descargar el zip](docs/instalacion/1-descargar.png)
+    ![Descargar el zip](docs/instalacion/1-descargar.png)
 
 2. Descomprimir.
 
-   ![Descomprimir](docs/instalacion/2-descomprimir.png)
+    ![Descomprimir](docs/instalacion/2-descomprimir.png)
 
 3. Ingresar a `chrome://extensions`, activar el **Modo de desarrollador** y tocar **Cargar extensión sin empaquetar**.
 
-   ![Modo de desarrollador](docs/instalacion/3-modo-desarrollador.png)
+    ![Modo de desarrollador](docs/instalacion/3-modo-desarrollador.png)
 
 4. Elegir la carpeta descomprimida y tocar **Seleccionar carpeta**.
 
-   ![Elegir carpeta](docs/instalacion/4-elegir-carpeta.png)
+    ![Elegir carpeta](docs/instalacion/4-elegir-carpeta.png)
 
 5. La extensión queda instalada y activa.
 
-   ![Extensión cargada](docs/instalacion/5-extension-cargada.png)
+    ![Extensión cargada](docs/instalacion/5-extension-cargada.png)
 
 ## Actualización
 
->[!IMPORTANT]
->Extraer la nueva versión en la misma ubicación que la anterior, reemplazando los archivos. El navegador carga la extensión desde dicha carpeta.
+> [!IMPORTANT]
+> Extraer la nueva versión en la misma ubicación que la anterior, reemplazando los archivos. El navegador carga la extensión desde dicha carpeta.
 
 1. Al publicarse una versión nueva, el ícono de la extensión muestra un **1**. Abrir el popup y tocar **Descargar**.
 
-   ![Aviso de actualización](docs/actualizacion/1-aviso.png)
+    ![Aviso de actualización](docs/actualizacion/1-aviso.png)
 
 2. Descargar el `.zip` y extraerlo en el mismo lugar que la versión anterior, aceptando **Reemplazar los archivos en el destino**.
 
-   ![Reemplazar archivos](docs/actualizacion/2-reemplazar.png)
+    ![Reemplazar archivos](docs/actualizacion/2-reemplazar.png)
 
 3. En `chrome://extensions`, tocar el botón de **recargar** de la extensión.
 
-   ![Recargar](docs/actualizacion/3-recargar.png)
+    ![Recargar](docs/actualizacion/3-recargar.png)
 
 ## Privacidad
 
@@ -75,8 +75,8 @@ Para reportar un problema, tocar **Reportar un problema** en el popup de la exte
 
 Antes de reportar, comprobar si el problema también ocurre con el rediseño desactivado: en ese caso, la falla es del SYSACAD original.
 
->[!WARNING]
->No incluir datos personales (nombre, legajo, notas) en el texto ni en las capturas.
+> [!WARNING]
+> No incluir datos personales (nombre, legajo, notas) en el texto ni en las capturas.
 
 ## Desarrollo
 
