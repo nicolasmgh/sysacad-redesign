@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SYSACAD Rediseño</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="pp">
+  <header class="pp-cab">
+    <div class="pp-logo"><span class="pp-sim" aria-hidden="true"></span></div>
+    <div class="pp-cab-txt">
+      <div class="pp-marca"><b>SYSACAD</b> <span>Rediseño</span></div>
+      <div class="pp-version" id="version" aria-live="polite"></div>
+    </div>
+    <button type="button" id="buscar" class="pp-buscar" title="Buscar actualizaciones" aria-label="Buscar actualizaciones"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+  </header>
+
+  <main class="pp-cuerpo">
+    <div class="pp-update" id="update" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+      <div class="pp-update-txt"><div class="pp-update-tit">Nueva versión disponible</div><div id="update-version"></div></div>
+      <a href="#" id="update-link" class="pp-update-btn">Descargar</a>
+    </div>
+
+    <div class="pp-card">
+      <div class="pp-card-txt">
+        <label for="sw" id="estado-tit" class="pp-card-tit"></label>
+        <div id="estado-txt" class="pp-card-sub"></div>
+      </div>
+      <button id="sw" type="button" role="switch" aria-checked="true" class="pp-sw"><span></span></button>
+    </div>
+
+    <section class="pp-temas" id="temas">
+      <div class="pp-lbl" id="tema-lbl">TEMA</div>
+      <div role="radiogroup" aria-labelledby="tema-lbl" class="pp-grilla" id="grilla"></div>
+    </section>
+
+    <a href="#" id="abrir" class="pp-abrir">Abrir SYSACAD<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></svg></a>
+  </main>
+
+  <footer class="pp-pie">
+    <a class="pp-pie-a" href="#" id="issues"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.1"/></svg>Reportar un problema</a>
+    <a class="pp-pie-a" href="#" id="github">GitHub<svg aria-hidden="true" viewBox="0 0 24 24" class="pp-chico"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/></svg></a>
+  </footer>
+</div>
+<script src="config.js"></script>
+<script src="tema.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

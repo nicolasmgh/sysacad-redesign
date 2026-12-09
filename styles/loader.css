@@ -1,0 +1,33 @@
+/* ===== Pantalla de carga (spinner) ===== */
+@keyframes sx-trazo { 0% { stroke-dashoffset: 1 } 50% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: -1 } }
+@keyframes sx-relleno { from { clip-path: inset(100% 0 0 0) } to { clip-path: inset(0 0 0 0) } }
+@keyframes sx-aparece { from { opacity: 0 } }
+
+#sx-carga {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg); opacity: 1;
+  visibility: visible; /* se ve aunque el html esté oculto mientras se reordena */
+}
+#sx-carga.sx-entrando { animation: sx-aparece .15s ease-out; }
+#sx-carga.sx-saliendo { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+
+#sx-carga .sx-sim { display: block; width: 140px; height: 165px; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+#sx-carga .rell { fill: var(--accent-deep); stroke: none; clip-path: inset(100% 0 0 0); }
+#sx-carga .trazo { fill: none; stroke: var(--accent-deep); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* 0-70%: el contorno se dibuja y se desdibuja en loop */
+#sx-carga.cargando .trazo { animation: sx-trazo 2.4s ease-in-out infinite; }
+/* 70-100%: contorno cerrado y relleno de abajo hacia arriba */
+#sx-carga.rellenando .rell { animation: sx-relleno .9s ease-in-out forwards; }
+
+#sx-carga .sx-carga-txt {
+  margin-top: 36px; font: 900 36px/1 var(--font); letter-spacing: .01em; color: var(--accent-deep);
+}
+
+/* Sin animación: símbolo estático (relleno y contorno completos) */
+@media (prefers-reduced-motion: reduce) {
+  #sx-carga, #sx-carga * { animation: none !important; transition: none !important; }
+  #sx-carga .trazo { stroke-dashoffset: 0; }
+  #sx-carga .rell { clip-path: inset(0 0 0 0); }
+}

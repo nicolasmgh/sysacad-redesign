@@ -1,0 +1,34 @@
+/* ===== Error: servidor no disponible =====
+   Reutiliza .sx-login / .sx-foto / .sx-hoja / .sx-agua / .sx-marca de login.css */
+html[data-sysacad="error-servidor"] body:has(> .sx-login) > :not(.sx-login),
+html[data-sysacad="error-login"] body:has(> .sx-login) > :not(.sx-login) { display: none !important; }
+
+.sx-col--error { max-width: 460px; gap: 0; }
+
+.sx-alerta { margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; }
+.sx-alerta-fila { display: flex; align-items: center; gap: 16px; }
+.sx-alerta-icono {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fdecea;
+  display: flex; align-items: center; justify-content: center;
+}
+.sx-alerta-icono svg { width: 24px; height: 24px; fill: none; stroke: #b3261e; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sx-alerta h2 { margin: 0; font: 700 32px/1.15 var(--font); color: var(--text); }
+.sx-alerta-msg { margin-top: 16px; font: 400 22px/1.4 var(--font); color: var(--text); }
+.sx-alerta-acc { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.sx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 18px;
+  border: 0; border-radius: 12px; background: var(--accent-deep); color: #fff; font: 700 15px var(--font);
+  text-decoration: none; cursor: pointer;
+}
+/* Secundario: "Volver al inicio de sesión" */
+.sx-btn--sec { background: var(--field); color: var(--accent-deep); }
+.sx-btn:hover { filter: brightness(.92); }
+.sx-btn:focus-visible { outline: 3px solid var(--fo); outline-offset: 2px; }
+
+/* Bloqueados al tocar uno; el tocado muestra el anillo (.sx-anillo y su reduced-motion están en login.css) */
+.sx-btn .sx-anillo { display: none; width: 16px; height: 16px; }
+.sx-btn.sx-cargando .sx-anillo { display: block; }
+.sx-btn--sec .sx-anillo { border-color: color-mix(in srgb, var(--accent-deep) 30%, transparent); border-top-color: var(--accent-deep); }
+.sx-btn:disabled { filter: none; cursor: progress; }
+.sx-btn:disabled:not(.sx-cargando) { opacity: .6; }

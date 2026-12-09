@@ -1,0 +1,37 @@
+@font-face { font-family: "Red Hat Display"; font-weight: 400; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Red Hat Display"; font-weight: 500; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Red Hat Display"; font-weight: 700; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Red Hat Display"; font-weight: 900; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Black.woff2") format("woff2"); }
+
+:root {
+  /* Tema por defecto (Verde). Los derivados salen de la escala OKLCH de tema.js;
+     al elegir otro tema, content.js escribe estas mismas variables en <html>. */
+  --accent: #48b795;
+  --accent-deep: #2a7c64;   /* ad: botones primarios, títulos, texto verde */
+  --tint: #043729;          /* fondo del banner, debajo de la foto */
+  --d2: #196651;            /* hover de botones */
+  --d3: #14513f;            /* texto de chips "ok" */
+  --d4: #124133;            /* íconos oscuros */
+  --focus: #29866b;         /* d5: borde de foco */
+  --field: #d3f2e6;         /* l1: fondo de campos e íconos del menú */
+  --l2: #c0e9d9;            /* hover de "Salir" */
+  --l3: #caeee0;            /* fondo de chips "ok" */
+  --l4: #edfaf5;            /* filas destacadas / hover */
+  --hover: var(--l4);
+  --bg: #f0f9f5;            /* fondo de página */
+  --line: #d3e6df;          /* bd: bordes de paneles */
+  --line-2: #e3f3ec;        /* bd2: bordes de filas */
+  --sub: #ddf5eb;           /* subtítulo del banner */
+  --fo: #84d0b5;            /* anillo de foco */
+  /* Fijos (no dependen del tema) */
+  --panel: #fff;
+  --text: #14201b;
+  --text-2: #4b5c54;
+  --muted: #55695f;
+  --font: "Red Hat Display", system-ui, sans-serif;
+}
+
+/* Loader: oculta hasta terminar de reordenar (el fondo evita el flash blanco) */
+html:not(.sx-ready) { visibility: hidden; background: var(--bg); }
+
+body { background: var(--bg) !important; background-image: none !important; margin: 0; font-family: var(--font); color: var(--text); }

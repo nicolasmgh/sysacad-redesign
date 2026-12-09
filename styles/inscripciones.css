@@ -1,0 +1,57 @@
+/* ===== Inscripciones (examen y cursado) ===== */
+.sx-app--sin-banner .sx-main { padding-top: 96px; }
+
+/* Listas */
+.sx-tabla--insc td { height: 64px; padding: 12px 20px; }
+.sx-tabla--insc th.sx-materia { min-width: 260px; }
+.sx-tabla--insc th.sx-insc { min-width: 360px; }
+.sx-tabla--insc tr.sx-inscripto td { background: var(--l4); }
+.sx-pie { margin-top: 24px; }
+.sx-boton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Elegir fecha / comisión */
+.sx-cen { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.sx-opt {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: #fff;
+  border: 2px solid var(--line); font: 400 16px/1.4 var(--font); color: var(--text); cursor: pointer;
+}
+.sx-opt--on { border-color: var(--accent-deep); background: var(--hover); }
+.sx-opt input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent-deep); }
+.sx-opt:focus-within { outline: 3px solid var(--fo); outline-offset: 2px; }
+.sx-opt-txt { display: flex; flex-direction: column; }
+.sx-opt-txt .sx-opt-pri:not(:only-child) { font-weight: 700; }
+input.sx-boton { -webkit-appearance: none; appearance: none; }
+
+/* Error de inscripción */
+.sx-alerta-ins { max-width: 640px; margin: 0 auto; display: flex; align-items: flex-start; gap: 16px; }
+.sx-alerta-ins .sx-alerta-icono { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fdecea; display: flex; align-items: center; justify-content: center; }
+.sx-alerta-ins .sx-alerta-icono svg { width: 24px; height: 24px; fill: none; stroke: #b3261e; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sx-alerta-ins-cuerpo { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.sx-alerta-ins-txt { display: flex; flex-direction: column; gap: 16px; }
+.sx-alerta-ins h1 { margin: 0; font: 700 32px/1.15 var(--font); color: var(--text); }
+.sx-alerta-ins-msg { display: flex; flex-direction: column; gap: 8px; font: 400 22px/1.4 var(--font); color: var(--text); }
+
+@media (max-width: 640px) {
+  .sx-app--sin-banner .sx-main { padding-top: 48px; }
+  .sx-alerta-ins h1 { font-size: 26px; }
+  .sx-alerta-ins-msg { font-size: 18px; }
+}
+
+/* Inscripto y certificados */
+.sx-panel--ins { padding: 32px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+.sx-bloque { display: flex; flex-direction: column; gap: 10px; }
+.sx-bloque-tit { font: 700 22px/1.2 var(--font); color: var(--text); margin-bottom: 4px; }
+.sx-lin { font: 400 17px/1.5 var(--font); color: var(--text); overflow-wrap: anywhere; }
+.sx-cod2 { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; letter-spacing: .12em; background: var(--field); color: var(--d3); padding: 2px 10px; border-radius: 8px; }
+.sx-sep { height: 1px; background: var(--line); }
+.sx-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Imprimir: solo el certificado, sin barra ni botones */
+@media print {
+  .sx-barra, .sx-banner-volver, .sx-acciones, .sx-banner-sim, .sx-banner-foto { display: none !important; }
+  .sx-banner { background: none !important; }
+  .sx-banner-in { height: auto; padding: 0 0 16px; }
+  .sx-banner-tit h1, .sx-banner-sub { color: #000 !important; }
+  .sx-app, body { background: #fff !important; }
+  .sx-panel { border-color: #999; }
+}

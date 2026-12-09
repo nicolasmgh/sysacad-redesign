@@ -1,0 +1,108 @@
+/* ===== Login-v3 (loginAlumno.asp y "/") ===== */
+html[data-sysacad="login"] body > table,   /* cabecera original (utn.gif + títulos) */
+html[data-sysacad="login"] body > pre,
+html[data-sysacad="login"] body > p { display: none; }
+
+.sx-login {
+  min-height: 100vh; display: flex; flex-wrap: wrap;
+  font-family: var(--font); background: var(--bg); color: var(--text);
+}
+
+/* Izquierda: foto + capa verde + logo */
+.sx-foto {
+  position: relative; flex: 1 1 560px; min-height: 420px; box-sizing: border-box;
+  padding: 48px 96px 48px 56px; display: flex; align-items: center; justify-content: center;
+  background: #171c21 url("chrome-extension://__MSG_@@extension_id__/img/login-foto.jpg") center / cover;
+}
+.sx-foto::before { content: ""; position: absolute; inset: 0; background: var(--tint); opacity: .75; }
+.sx-foto img { position: relative; width: 100%; max-width: 380px; height: auto; }
+
+/* Derecha: hoja */
+.sx-hoja {
+  position: relative; z-index: 1; flex: 1 1 480px; margin-left: -40px; overflow: hidden;
+  box-sizing: border-box; padding: 48px 32px; display: flex; align-items: center; justify-content: center;
+  background: var(--bg); box-shadow: -12px 0 40px rgba(8, 36, 27, .28);
+  border-radius: 24px 0 0 24px;
+}
+.sx-agua {
+  position: absolute; right: -90px; bottom: -110px; width: 460px; height: auto;
+  opacity: .07; pointer-events: none;
+}
+.sx-col { position: relative; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px; }
+
+.sx-marca { margin: 0; font-size: 36px; line-height: 1; letter-spacing: .01em; color: var(--accent-deep); font-family: var(--font); }
+.sx-marca b { font-weight: 900; }
+.sx-marca span { font-weight: 400; }
+
+/* Formulario original (se mueve, no se recrea): tabla -> columna */
+.sx-col form, .sx-col form table, .sx-col form tbody { display: contents; }
+.sx-col form tr { display: flex; flex-direction: column; gap: 8px; }
+.sx-col form td, .sx-col form th { display: block; padding: 0; width: auto; text-align: left; position: relative; }
+
+/* "Inicio de sesión" (th original) como título */
+.sx-col form th.tituloTabla {
+  background: none; margin: 28px 0 4px; font: 700 30px/1.1 var(--font); color: var(--text);
+}
+
+/* Etiquetas (primer td de las filas con dos celdas) */
+.sx-col form td:first-child:not(:only-child) { font: 700 15px var(--font); color: var(--text); }
+
+/* Campos */
+.sx-col input[type="text"], .sx-col input[type="password"], .sx-col select {
+  width: 100%; height: 54px; box-sizing: border-box; padding: 0 18px;
+  font: 400 16px var(--font); color: var(--text);
+  background-color: var(--field); border: 2px solid transparent; border-radius: 14px;
+}
+.sx-col input[type="password"] { padding-right: 56px; }
+.sx-col select {
+  appearance: none; -webkit-appearance: none; padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%231f3b30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.sx-col input:focus, .sx-col select:focus { outline: none; border-color: var(--focus); background-color: #fff; }
+.sx-col ::placeholder { color: #55695f; opacity: 1; }
+
+/* Ojito */
+.sx-ojo {
+  position: absolute; right: 8px; top: 7px; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 10px; background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.sx-ojo svg { width: 22px; height: 22px; fill: none; stroke: var(--d4); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sx-ojo .abierto { display: none; }
+.sx-ojo[data-visible="true"] .abierto { display: block; }
+.sx-ojo[data-visible="true"] .cerrado { display: none; }
+
+/* Botón principal (última fila) */
+.sx-col form tbody.textoTabla tr:last-child { margin-top: 12px; }
+.sx-col input[type="submit"] {
+  width: 100%; height: 54px; border: 0; border-radius: 14px;
+  background: var(--accent-deep); color: #fff; font: 700 16px var(--font); cursor: pointer;
+}
+.sx-col input[type="submit"]:hover, .sx-ojo:hover { filter: brightness(.92); }
+.sx-col input[type="submit"]:focus-visible, .sx-ojo:focus-visible { outline: 3px solid var(--fo); outline-offset: 2px; }
+
+/* Autocompletado de Chrome: que no pinte los campos de celeste */
+.sx-col input:-webkit-autofill, .sx-col input:-webkit-autofill:hover, .sx-col input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px var(--field) inset;
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+}
+
+/* Enviando: campos y botón bloqueados, "Iniciando sesión…" con anillo (diseño "Login enviando: botón") */
+@keyframes sx-giro { to { transform: rotate(360deg) } }
+.sx-col input[type="submit"] { display: block; }
+.sx-col input:disabled, .sx-col select:disabled { opacity: .6; }
+.sx-col input[type="submit"]:disabled { opacity: 1; filter: none; cursor: progress; }
+.sx-col form.sx-enviando input[type="submit"] { color: transparent; }
+.sx-enviando-txt {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center; gap: 12px;
+  color: #fff; font: 700 16px var(--font); pointer-events: none;
+}
+.sx-col form.sx-enviando .sx-enviando-txt { display: flex; }
+.sx-anillo {
+  width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .35); border-top-color: #fff;
+  animation: sx-giro .8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .sx-anillo { animation: none; } }

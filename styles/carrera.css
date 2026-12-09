@@ -1,0 +1,28 @@
+/* ===== Mi carrera: Materias, Estado, Exámenes, Notas, Archivos ===== */
+.sx-tabla .c { width: 110px; }
+.sx-estado { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
+
+/* Notas de parciales: filas altas, horarios y notas en líneas */
+.sx-tabla--notas thead th { padding: 0 16px; }
+.sx-tabla--notas td { height: 72px; padding: 18px 16px; vertical-align: middle; line-height: 1.4; }
+.sx-tabla--notas .c { width: auto; }
+.sx-tabla--notas .dic { white-space: nowrap; }
+.sx-nt, .sx-hr { display: flex; flex-direction: column; gap: 6px; font-size: 15px; white-space: nowrap; }
+.sx-hr { color: var(--text-2); }
+.sx-nt b { color: var(--text); }
+
+/* Correlatividades */
+.sx-tabla--req td { height: auto; padding: 12px 20px; }
+.sx-tabla--req td.sx-top { vertical-align: top; padding-top: 16px; }
+.sx-req { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.4; }
+.sx-req--dos { display: block; columns: 2; column-gap: 32px; }
+.sx-req > div { display: flex; gap: 10px; align-items: flex-start; break-inside: avoid; }
+.sx-req--dos > div { margin-bottom: 4px; }
+.sx-req i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #b3261e; margin-top: 9px; }
+.sx-req b { font-weight: 600; }
+.sx-req em { font-style: normal; color: var(--text-2); }
+.sx-nota-req { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #fdf0d0; color: #4a3200; font-size: 14px; line-height: 1.5; }
+.sx-nota-req:first-child { margin-top: 0; }
+.sx-nota-req p { margin: 0 0 4px; }
+.sx-nota-req .sx-cod { font-size: 13px; word-break: break-word; }
+@media (max-width: 760px) { .sx-req--dos { columns: 1; } }
