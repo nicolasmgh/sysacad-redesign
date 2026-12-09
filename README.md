@@ -23,20 +23,20 @@ Para la correcta instalación de la extensión se debe:
 
    ![Descomprimir](docs/instalacion/2-descomprimir.png)
 
->[!IMPORTANT]
->Extraer la nueva versión en la misma ubicación que la anterior, reemplazando los archivos. El navegador carga la extensión desde dicha carpeta.
-
-4. Ingresar a `chrome://extensions`, activar el **Modo de desarrollador** y tocar **Cargar extensión sin empaquetar**.
+3. Ingresar a `chrome://extensions`, activar el **Modo de desarrollador** y tocar **Cargar extensión sin empaquetar**.
 
    ![Modo de desarrollador](docs/instalacion/3-modo-desarrollador.png)
 
-5. Elegir la carpeta descomprimida y tocar **Seleccionar carpeta**.
+4. Elegir la carpeta descomprimida y tocar **Seleccionar carpeta**.
 
    ![Elegir carpeta](docs/instalacion/4-elegir-carpeta.png)
 
-6. La extensión queda instalada y activa.
+5. La extensión queda instalada y activa.
 
    ![Extensión cargada](docs/instalacion/5-extension-cargada.png)
+
+>[!IMPORTANT]
+>Extraer la nueva versión en la misma ubicación que la anterior, reemplazando los archivos. El navegador carga la extensión desde dicha carpeta.
 
 ## Actualización
 
@@ -83,7 +83,7 @@ tema.js            Paleta de colores y temas
 config.js          Repositorio y sitio
 ```
 
-Para probar cambios, cargar la carpeta del repositorio con **Cargar descomprimida** y recargar la extensión después de cada cambio.
+Para probar cambios, cargar la carpeta del repositorio con **Cargar extensión sin empaquetar** y recargar la extensión después de cada cambio.
 
 Para publicar una versión: subir `version` en `manifest.json`, pushear y crear un release con el tag `vX.Y.Z` correspondiente.
 
