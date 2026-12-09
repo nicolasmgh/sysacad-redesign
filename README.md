@@ -35,10 +35,10 @@ Para la correcta instalación de la extensión se debe:
 
    ![Extensión cargada](docs/instalacion/5-extension-cargada.png)
 
+## Actualización
+
 >[!IMPORTANT]
 >Extraer la nueva versión en la misma ubicación que la anterior, reemplazando los archivos. El navegador carga la extensión desde dicha carpeta.
-
-## Actualización
 
 1. Al publicarse una versión nueva, el ícono de la extensión muestra un **1**. Abrir el popup y tocar **Descargar**.
 
