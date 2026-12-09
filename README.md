@@ -23,15 +23,18 @@ Para la correcta instalación de la extensión se debe:
 
    ![Descomprimir](docs/instalacion/2-descomprimir.png)
 
-3. Ingresar a `chrome://extensions`, activar el **Modo de desarrollador** y tocar **Cargar extensión sin empaquetar**.
+>[!IMPORTANT]
+>Extraer la nueva versión en la misma ubicación que la anterior, reemplazando los archivos. El navegador carga la extensión desde dicha carpeta.
+
+4. Ingresar a `chrome://extensions`, activar el **Modo de desarrollador** y tocar **Cargar extensión sin empaquetar**.
 
    ![Modo de desarrollador](docs/instalacion/3-modo-desarrollador.png)
 
-4. Elegir la carpeta descomprimida y tocar **Seleccionar carpeta**.
+5. Elegir la carpeta descomprimida y tocar **Seleccionar carpeta**.
 
    ![Elegir carpeta](docs/instalacion/4-elegir-carpeta.png)
 
-5. La extensión queda instalada y activa.
+6. La extensión queda instalada y activa.
 
    ![Extensión cargada](docs/instalacion/5-extension-cargada.png)
 
