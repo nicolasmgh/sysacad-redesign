@@ -37,6 +37,9 @@ Para la correcta instalación de la extensión se debe:
 
 ## Actualización
 
+>[!IMPORTANT]
+>Extraer la nueva versión en la misma ubicación que la anterior, reemplazando los archivos. El navegador carga la extensión desde dicha carpeta.
+
 1. Al publicarse una versión nueva, el ícono de la extensión muestra un **1**. Abrir el popup y tocar **Descargar**.
 
    ![Aviso de actualización](docs/actualizacion/1-aviso.png)
@@ -63,7 +66,17 @@ Para la correcta instalación de la extensión se debe:
 
 ## Reportar un problema
 
-Para reportar un problema, abrir un [issue](https://github.com/nicolasmgh/sysacad-redesign/issues/new) indicando qué pantalla falla y, de ser posible, una captura. No incluir datos personales.
+Para reportar un problema, tocar **Reportar un problema** en el popup de la extensión o abrir un [issue](https://github.com/nicolasmgh/sysacad-redesign/issues/new) indicando:
+
+- Qué pantalla falla y qué se esperaba ver.
+- Versión de la extensión (figura en el popup).
+- Navegador utilizado.
+- De ser posible, una captura.
+
+Antes de reportar, comprobar si el problema también ocurre con el rediseño desactivado: en ese caso, la falla es del SYSACAD original.
+
+>[!WARNING]
+>No incluir datos personales (nombre, legajo, notas) en el texto ni en las capturas.
 
 ## Desarrollo
 
@@ -80,7 +93,7 @@ tema.js            Paleta de colores y temas
 config.js          Repositorio y sitio
 ```
 
-Para probar cambios, cargar la carpeta del repositorio con **Cargar descomprimida** y recargar la extensión después de cada cambio.
+Para probar cambios, cargar la carpeta del repositorio con **Cargar extensión sin empaquetar** y recargar la extensión después de cada cambio.
 
 Para publicar una versión: subir `version` en `manifest.json`, pushear y crear un release con el tag `vX.Y.Z` correspondiente.
 

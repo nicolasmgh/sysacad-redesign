@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SYSACAD Rediseño",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoOLuU9Z8GlZuemHntP9cqPt+sCC+K65TbHjUs4GMwEr2XecsPyX731gTw+CjnM6ff9oEnfbF8n4DqQ0sb64y/ss+6xqjA5eLZ0cvIGxs63X5GbudrFHCPSTTloNa4QJzwBFCbriTc5rZVAGd5xUm4e3ddV8sDg5PmnQif+ZYRwFUM8eoV3KVL61UQkX6g0pYkG14eIIhNPdGOsS2BTipUWmUHWZ4YSIMVcusZssy/hGIX4hlC0JKSmJvFLb15dDpXoBj2LKSWXxVo/yV7Pildn1LHKi4cauJ7eACjmmUuiTVVHYoFhKCrqy8yYNMu4nJe2+yPIE3wCvArgEMFuePZQIDAQAB",
   "description": "Rediseño visual del SYSACAD FRD.",
   "web_accessible_resources": [

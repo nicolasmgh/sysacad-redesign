@@ -89,6 +89,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   margin-top: auto; height: 48px; border-radius: 14px; background: var(--ad); color: #fff; font-size: 15px; font-weight: 700;
   text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;
 }
+.pp-abrir[hidden] { display: none; }
 .pp-abrir svg { width: 18px; height: 18px; }
 
 /* Pie */

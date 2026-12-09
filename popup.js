@@ -8,7 +8,14 @@ const abrir = (url) => (e) => {
     chrome.tabs.create({ url });
     window.close();
 };
+// "Abrir SYSACAD": abre una pestaña nueva; se oculta si la pestaña actual ya es el SYSACAD
 $("abrir").addEventListener("click", abrir(SX_SITIO + "/"));
+chrome.tabs
+    .query({ active: true, currentWindow: true })
+    .then(([actual]) => {
+        // La URL de la pestaña solo es visible si es del SYSACAD (permiso del sitio)
+        if (actual?.url?.startsWith(SX_SITIO + "/")) $("abrir").hidden = true;
+    });
 const repo = !SX_REPO.startsWith("USUARIO/");
 if (repo) {
     $("issues").addEventListener(
@@ -65,6 +72,9 @@ const marcarModo = () => {
         b.title = pronto ? "Próximamente" : "";
     });
     $("nota-clasico").hidden = !clasico;
+    // Aviso mientras haya temas o modos sin terminar
+    $("nota-pronto").hidden =
+        clasico || (SX_OSCURO_LISTO && SX_TEMAS.every((t) => t.listo));
 };
 const elegirModo = (modo) => {
     modoActual = modo;
