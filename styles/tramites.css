@@ -6,7 +6,7 @@
 .sx-boton {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; box-sizing: border-box;
   padding: 0 18px; border-radius: 12px; font: 700 15px var(--font); text-decoration: none; cursor: pointer;
-  border: 1.5px solid var(--accent-deep); background: #fff; color: var(--accent-deep);
+  border: 1.5px solid var(--accent-deep); background: var(--panel); color: var(--accent-text);
 }
 .sx-boton:hover { background: var(--field); }
 .sx-boton--pri { background: var(--accent-deep); color: #fff; }
@@ -26,7 +26,7 @@ input.sx-campo {
   height: 54px; box-sizing: border-box; padding: 0 18px; font: 400 16px var(--font); color: var(--text);
   background: var(--field); border: 2px solid transparent; border-radius: 14px; width: 100%;
 }
-input.sx-campo:focus { outline: none; border-color: var(--focus); background: #fff; }
+input.sx-campo:focus { outline: none; border-color: var(--focus); background: var(--panel); }
 .sx-resultado { margin: 0; font: 400 17px/1.5 var(--font); color: var(--text); }
 .sx-panel--form a.sx-boton { align-self: flex-start; }
 
@@ -34,7 +34,7 @@ input.sx-campo:focus { outline: none; border-color: var(--focus); background: #f
 .sx-mono { font-family: ui-monospace, Menlo, Consolas, monospace !important; }
 .sx-panel--texto { padding: 28px 32px; }
 .sx-ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font: 400 16px/1.5 var(--font); }
-.sx-ul li::marker { color: var(--accent-deep); }
+.sx-ul li::marker { color: var(--accent-text); }
 .sx-nota { padding: 28px 32px; border-radius: 20px; background: #fdf0d0; color: #4a3200; }
 .sx-nota .sx-ul li::marker { color: #4a3200; }
 .sx-nota-tit { margin: 0 0 12px; padding: 0; font: 700 17px var(--font); list-style: none; }
@@ -56,5 +56,5 @@ input.sx-campo:focus { outline: none; border-color: var(--focus); background: #f
 .sx-main--aviso { padding-top: 72px; }
 .sx-alerta-ins h2 { margin: 0; padding-top: 4px; font: 700 32px/1.15 var(--font); color: var(--text); }
 .sx-alerta-ins--ok .sx-alerta-icono { background: var(--l3) !important; }
-.sx-alerta-ins--ok .sx-alerta-icono svg { stroke: var(--accent-deep) !important; stroke-width: 2.4 !important; }
+.sx-alerta-ins--ok .sx-alerta-icono svg { stroke: var(--accent-text) !important; stroke-width: 2.4 !important; }
 @media (max-width: 640px) { .sx-main--aviso { padding-top: 40px; } .sx-alerta-ins h2 { font-size: 26px; } }

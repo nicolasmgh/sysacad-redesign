@@ -22,7 +22,7 @@
 #sx-carga.rellenando .rell { animation: sx-relleno .9s ease-in-out forwards; }
 
 #sx-carga .sx-carga-txt {
-  margin-top: 36px; font: 900 36px/1 var(--font); letter-spacing: .01em; color: var(--accent-deep);
+  margin-top: 36px; font: 900 36px/1 var(--font); letter-spacing: .01em; color: var(--accent-text);
 }
 
 /* Sin animación: símbolo estático (relleno y contorno completos) */

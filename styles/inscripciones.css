@@ -12,7 +12,7 @@
 /* Elegir fecha / comisión */
 .sx-cen { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .sx-opt {
-  display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: #fff;
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--panel);
   border: 2px solid var(--line); font: 400 16px/1.4 var(--font); color: var(--text); cursor: pointer;
 }
 .sx-opt--on { border-color: var(--accent-deep); background: var(--hover); }

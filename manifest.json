@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SYSACAD Rediseño",
   "version": "0.3.0",
-  "description": "Rediseño visual del SYSACAD alumnos (UTN FRD)",
+  "description": "Rediseño visual del SYSACAD FRD.",
   "web_accessible_resources": [
     {
       "resources": [

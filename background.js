@@ -1,5 +1,5 @@
 // Service worker: activa/desactiva el rediseño, avisa de versiones nuevas (GitHub releases) y pone el badge.
-importScripts("config.js");
+importScripts("config.js", "tema.js");
 
 // Los content scripts se registran desde acá (no en el manifest) para poder apagarlos desde el popup
 const SX_CS = {
@@ -37,28 +37,33 @@ const actualizarBadge = async () => {
   await chrome.action.setBadgeText({ text: hay ? "1" : "" });
   if (hay) await chrome.action.setBadgeBackgroundColor({ color: "#1d3e6c" });
 };
+// La versión publicada se lee del manifest.json de main (raw.githubusercontent.com no tiene el
+// límite de 60 consultas/hora de la API). Regla: la versión de main se sube recién al publicar el release.
+const versionPublicada = async () => {
+  const r = await fetch(`https://raw.githubusercontent.com/${SX_REPO}/main/manifest.json`, { cache: "no-store" });
+  if (!r.ok) throw new Error("raw " + r.status);
+  const { version } = await r.json();
+  return version ? { version, url: `https://github.com/${SX_REPO}/releases/latest` } : null;
+};
 const chequear = async (forzar = false) => {
   if (SX_REPO.startsWith("USUARIO/")) return false;      // repo sin configurar
   const { sxReleaseFecha = 0 } = await chrome.storage.local.get("sxReleaseFecha");
   if (!forzar && Date.now() - sxReleaseFecha < DIA) { await actualizarBadge(); return true; }
   let ok = false;
   try {
-    const r = await fetch(`https://api.github.com/repos/${SX_REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
-    if (r.ok) {
-      const j = await r.json();
-      const version = String(j.tag_name || "").replace(/^v/i, "");
-      await chrome.storage.local.set({ sxRelease: version ? { version, url: j.html_url } : null, sxReleaseFecha: Date.now() });
-      ok = true;
-    } else if (r.status === 404) {
-      await chrome.storage.local.set({ sxRelease: null, sxReleaseFecha: Date.now() }); // todavía no hay releases
-      ok = true;
-    }
-  } catch { /* sin red: se reintenta en la próxima alarma */ }
+    await chrome.storage.local.set({ sxRelease: await versionPublicada(), sxReleaseFecha: Date.now() });
+    ok = true;
+  } catch (e) { console.warn("[SYSACAD] no se pudo consultar la versión:", e.message); }
   await actualizarBadge();
   return ok;
 };
 
 chrome.runtime.onInstalled.addListener(async () => {
+  // Si quedó guardado un tema que todavía no está terminado, volver a Verde
+  const { sxTema } = await chrome.storage.local.get("sxTema");
+  if (sxTema && !SX_TEMAS.find((t) => t.id === sxTema)?.listo) await chrome.storage.local.set({ sxTema: "verde", sxTemaVars: null, sxOscuroVars: null });
+  // Mismo criterio con el modo oscuro mientras no esté terminado
+  if (!SX_OSCURO_LISTO) await chrome.storage.local.set({ sxModo: "claro" });
   await registrar();
   chrome.alarms.create("sx-actualizacion", { periodInMinutes: 24 * 60 });
   chequear();

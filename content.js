@@ -5,15 +5,31 @@ const SX = {
   revelar() { SX.root.classList.add("sx-ready"); },
 };
 
-// Tema elegido en el popup: sus variables se escriben en <html> (sin recargar)
+// Tema y modo (claro/oscuro/sistema) elegidos en el popup: se aplican en <html> sin recargar
 (() => {
-  const aplicar = (vars) => {
-    const st = document.documentElement.style;
+  const html = document.documentElement;
+  const sistema = matchMedia("(prefers-color-scheme: dark)");
+  let cfg = {};
+  const aplicar = () => {
+    // Mientras el oscuro no esté terminado el popup guarda siempre "claro" (ver SX_OSCURO_LISTO en tema.js).
+    // Al habilitarlo, el valor por defecto acá pasa a ser "sistema", como en el diseño.
+    const { sxTema = "verde", sxModo = "claro", sxTemaVars, sxOscuroVars } = cfg;
+    // Mismo criterio que sxModoEfectivo (tema.js): Clásico es solo claro
+    const oscuro = sxTema !== "clasico" && (sxModo === "oscuro" || (sxModo === "sistema" && sistema.matches));
+    const st = html.style;
     for (let i = st.length - 1; i >= 0; i--) if (st[i].startsWith("--")) st.removeProperty(st[i]);
-    for (const [k, v] of Object.entries(vars || {})) st.setProperty(k, v);
+    // Verde usa los valores de base.css (claro en :root, oscuro en html.sx-oscuro); otros temas, variables en línea
+    for (const [k, v] of Object.entries({ ...(sxTemaVars || {}), ...(oscuro ? sxOscuroVars || {} : {}) })) st.setProperty(k, v);
+    html.classList.toggle("sx-oscuro", oscuro);
   };
-  chrome.storage.local.get("sxTemaVars").then(({ sxTemaVars }) => aplicar(sxTemaVars));
-  chrome.storage.onChanged.addListener((c, area) => { if (area === "local" && "sxTemaVars" in c) aplicar(c.sxTemaVars.newValue); });
+  const claves = ["sxTema", "sxModo", "sxTemaVars", "sxOscuroVars"];
+  chrome.storage.local.get(claves).then((v) => { cfg = v; aplicar(); });
+  chrome.storage.onChanged.addListener((c, area) => {
+    if (area !== "local" || !claves.some((k) => k in c)) return;
+    for (const k of claves) if (k in c) cfg[k] = c[k].newValue;
+    aplicar();
+  });
+  sistema.addEventListener("change", aplicar);
 })();
 
 (() => {

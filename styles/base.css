@@ -23,12 +23,35 @@
   --line-2: #e3f3ec;        /* bd2: bordes de filas */
   --sub: #ddf5eb;           /* subtítulo del banner */
   --fo: #84d0b5;            /* anillo de foco */
+  --accent-text: var(--accent-deep); /* texto en color de acento (en oscuro se aclara) */
   /* Fijos (no dependen del tema) */
   --panel: #fff;
   --text: #14201b;
   --text-2: #4b5c54;
   --muted: #55695f;
   --font: "Red Hat Display", system-ui, sans-serif;
+}
+
+/* Modo oscuro (Verde), escala darkPal del lienzo. content.js pone la clase según el popup
+   (Claro / Oscuro / Sistema). Con otro tema, content.js escribe estas variables en <html>. */
+html.sx-oscuro {
+  color-scheme: dark;
+  --bg: #0e1613;
+  --panel: #17211d;
+  --hover: #1f2c27;
+  --line: #2c3934;
+  --line-2: #242e2a;
+  --text: #e8ecea;
+  --text-2: #b1bab6;
+  --muted: #97a19d;
+  --field: #243e35;
+  --l2: #2d493f;
+  --l3: #26443a;
+  --l4: #1b2723;
+  --d3: #b7e3d2;
+  --d4: #addecb;
+  --accent-text: #84d0b5;
+  --fo: #3f997d;
 }
 
 /* Loader: oculta hasta terminar de reordenar (el fondo evita el flash blanco) */

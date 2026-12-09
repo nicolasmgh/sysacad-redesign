@@ -30,7 +30,7 @@ html[data-sysacad="login"] body > p { display: none; }
 }
 .sx-col { position: relative; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px; }
 
-.sx-marca { margin: 0; font-size: 36px; line-height: 1; letter-spacing: .01em; color: var(--accent-deep); font-family: var(--font); }
+.sx-marca { margin: 0; font-size: 36px; line-height: 1; letter-spacing: .01em; color: var(--accent-text); font-family: var(--font); }
 .sx-marca b { font-weight: 900; }
 .sx-marca span { font-weight: 400; }
 
@@ -59,8 +59,8 @@ html[data-sysacad="login"] body > p { display: none; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%231f3b30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 16px center;
 }
-.sx-col input:focus, .sx-col select:focus { outline: none; border-color: var(--focus); background-color: #fff; }
-.sx-col ::placeholder { color: #55695f; opacity: 1; }
+.sx-col input:focus, .sx-col select:focus { outline: none; border-color: var(--focus); background-color: var(--panel); }
+.sx-col ::placeholder { color: var(--muted); opacity: 1; }
 
 /* Ojito */
 .sx-ojo {

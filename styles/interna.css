@@ -5,7 +5,7 @@ body:has(> .sx-app) > :not(.sx-app) { display: none !important; }
 .sx-app { min-height: 100vh; background: var(--bg); font-family: var(--font); color: var(--text); }
 
 /* Fija arriba al scrollear (el banner no) */
-.sx-barra { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.sx-barra { position: sticky; top: 0; z-index: 20; background: var(--panel); border-bottom: 1px solid var(--line); }
 .sx-barra-in {
   max-width: 1120px; margin: 0 auto; height: 72px; box-sizing: border-box; padding: 0 32px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -18,7 +18,7 @@ body:has(> .sx-app) > :not(.sx-app) { display: none !important; }
   -webkit-mask: url("chrome-extension://__MSG_@@extension_id__/img/simbolo-solido.png") center / contain no-repeat;
   mask: url("chrome-extension://__MSG_@@extension_id__/img/simbolo-solido.png") center / contain no-repeat;
 }
-.sx-barra-txt { font-size: 22px; line-height: 1; letter-spacing: .01em; color: var(--accent-deep); }
+.sx-barra-txt { font-size: 22px; line-height: 1; letter-spacing: .01em; color: var(--accent-text); }
 .sx-barra-txt b { font-weight: 900; }
 .sx-barra-txt span { font-weight: 400; }
 
@@ -71,7 +71,7 @@ a.sx-volver svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-wi
 .sx-caja--vacia { min-height: 64px; }
 table.sx-tabla { width: 100%; border: 0; border-collapse: separate; border-spacing: 0; font: 400 16px var(--font); color: var(--text); background: none; }
 .sx-tabla thead th {
-  position: sticky; top: 72px; z-index: 1; background: #fff; height: 52px; /* debajo de la barra fija */ padding: 0 20px; text-align: left;
+  position: sticky; top: 72px; z-index: 1; background: var(--panel); height: 52px; /* debajo de la barra fija */ padding: 0 20px; text-align: left;
   font: 700 13px var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2);
   border: 0; border-bottom: 1px solid var(--line);
 }
@@ -84,7 +84,7 @@ table.sx-tabla { width: 100%; border: 0; border-collapse: separate; border-spaci
 .sx-tabla .fecha { white-space: nowrap; }
 .sx-tabla tr.sx-anio th {
   height: 44px; padding: 0 20px; text-align: left; font: 700 13px var(--font); letter-spacing: .1em;
-  color: var(--accent-deep); background: var(--field); border: 0;
+  color: var(--accent-text); background: var(--field); border: 0;
 }
 .sx-tabla tr.sx-anio:hover th { background: var(--field); }
 
@@ -95,9 +95,9 @@ table.sx-tabla { width: 100%; border: 0; border-collapse: separate; border-spaci
 .sx-chip--mal { background: #fdecea; color: #b3261e; }
 .sx-det { font-size: 15px; color: var(--text-2); }
 .sx-det b { color: var(--text); }
-.sx-vacio { color: #8a9a92; }
-.sx-tilde { width: 20px; height: 20px; fill: none; stroke: var(--accent-deep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
-a.sx-lnk { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+.sx-vacio { color: var(--muted); }
+.sx-tilde { width: 20px; height: 20px; fill: none; stroke: var(--accent-text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+a.sx-lnk { color: var(--accent-text); font-weight: 700; text-decoration: none; }
 a.sx-lnk:hover { text-decoration: underline; }
 a.sx-lnk:focus-visible { outline: 3px solid var(--fo); outline-offset: 2px; }
 
