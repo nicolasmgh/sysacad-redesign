@@ -4,8 +4,8 @@
 //   subtitulo: nodo o texto opcional
 //   volver:    <a> original de "Volver a menú principal" (se mueve arriba a la izquierda del banner)
 //   salir:     <a> original de "Salir"; si la página no lo trae, se agrega uno igual al del menú
-//   foto:      imagen del banner (por defecto, el edificio)
-SX.marco = ({ titulo, subtitulo, volver, salir, foto = "login-foto.jpg", banner = true } = {}) => {
+// El banner usa siempre la foto de la facultad.
+SX.marco = ({ titulo, subtitulo, volver, salir, banner = true } = {}) => {
   const u = (p) => chrome.runtime.getURL(p);
   const app = document.createElement("div");
   app.className = "sx-app";
@@ -20,7 +20,7 @@ SX.marco = ({ titulo, subtitulo, volver, salir, foto = "login-foto.jpg", banner 
       </div>
     </header>
     <section class="sx-banner">
-      <img class="sx-banner-foto" src="${u("img/" + foto)}" alt="">
+      <img class="sx-banner-foto" src="${u("img/login-foto.jpg")}" alt="">
       <span class="sx-banner-sim" aria-hidden="true"></span>
       <div class="sx-banner-in">
         <div class="sx-banner-volver"></div>
@@ -49,7 +49,7 @@ SX.marco = ({ titulo, subtitulo, volver, salir, foto = "login-foto.jpg", banner 
 // Páginas internas con la estructura de siempre: título en td.tituloTabla, una tabla de datos y
 // "Volver a menú principal" abajo. Arma el marco, mueve la tabla a una tarjeta y la devuelve.
 //   partir: título fijo de la pantalla; separa "<título> de <nombre> al <fecha>" en título y subtítulo
-SX.interna = ({ partir = "", foto } = {}) => {
+SX.interna = ({ partir = "" } = {}) => {
   const celdaTit = document.querySelector("td.tituloTabla");
   const textoTit = (celdaTit?.textContent || "").replace(/\s+/g, " ").trim();
   let titulo = textoTit, subtitulo = null;
@@ -62,7 +62,7 @@ SX.interna = ({ partir = "", foto } = {}) => {
   const volver = [...document.querySelectorAll("a[href]")].find((a) => /menuAlumno\.asp/i.test(a.getAttribute("href")));
   const tabla = [...document.querySelectorAll("table")].find((t) => t.querySelector(":scope > tbody > tr.textoTabla"));
 
-  const main = SX.marco({ titulo, subtitulo, volver, foto });
+  const main = SX.marco({ titulo, subtitulo, volver });
   const caja = document.createElement("div");
   caja.className = "sx-caja";
   if (tabla) {

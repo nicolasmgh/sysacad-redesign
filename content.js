@@ -11,14 +11,13 @@ const SX = {
   const sistema = matchMedia("(prefers-color-scheme: dark)");
   let cfg = {};
   const aplicar = () => {
-    // Mientras el oscuro no esté terminado el popup guarda siempre "claro" (ver SX_OSCURO_LISTO en tema.js).
-    // Al habilitarlo, el valor por defecto acá pasa a ser "sistema", como en el diseño.
-    const { sxTema = "verde", sxModo = "claro", sxTemaVars, sxOscuroVars } = cfg;
+    // Por defecto se sigue al sistema, como en el diseño
+    const { sxTema = "verde", sxModo = "sistema", sxTemaVars, sxOscuroVars } = cfg;
     // Mismo criterio que sxModoEfectivo (tema.js): Clásico es solo claro
     const oscuro = sxTema !== "clasico" && (sxModo === "oscuro" || (sxModo === "sistema" && sistema.matches));
     const st = html.style;
     for (let i = st.length - 1; i >= 0; i--) if (st[i].startsWith("--")) st.removeProperty(st[i]);
-    // Verde usa los valores de base.css (claro en :root, oscuro en html.sx-oscuro); otros temas, variables en línea
+    // Verde usa los valores de base.css (claro en :root, oscuro en html.sx-oscuro); Personal, variables en línea
     for (const [k, v] of Object.entries({ ...(sxTemaVars || {}), ...(oscuro ? sxOscuroVars || {} : {}) })) st.setProperty(k, v);
     html.classList.toggle("sx-oscuro", oscuro);
   };

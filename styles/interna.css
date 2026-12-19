@@ -18,6 +18,7 @@ body:has(> .sx-app) > :not(.sx-app) { display: none !important; }
   -webkit-mask: url("chrome-extension://__MSG_@@extension_id__/img/simbolo-solido.png") center / contain no-repeat;
   mask: url("chrome-extension://__MSG_@@extension_id__/img/simbolo-solido.png") center / contain no-repeat;
 }
+html.sx-oscuro .sx-sim-solido { background: var(--text); } /* en oscuro el símbolo va claro, como en el lienzo */
 .sx-barra-txt { font-size: 22px; line-height: 1; letter-spacing: .01em; color: var(--accent-text); }
 .sx-barra-txt b { font-weight: 900; }
 .sx-barra-txt span { font-weight: 400; }
@@ -31,10 +32,10 @@ a.sx-salir svg { width: 20px; height: 20px; fill: none; stroke: var(--d4); strok
 a.sx-salir:focus-visible { outline: 3px solid var(--fo); outline-offset: 2px; }
 
 .sx-banner { position: relative; overflow: hidden; background: var(--tint); }
-.sx-banner-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .2; }
+.sx-banner-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: var(--ban-foto); }
 .sx-banner-sim {
   position: absolute; right: 6%; top: 50%; transform: translateY(-50%); height: 260px; aspect-ratio: 227 / 268;
-  background: #fff; opacity: .1; pointer-events: none;
+  background: #fff; opacity: var(--ban-sim); pointer-events: none;
   -webkit-mask: url("chrome-extension://__MSG_@@extension_id__/img/simbolo-solido.png") center / contain no-repeat;
   mask: url("chrome-extension://__MSG_@@extension_id__/img/simbolo-solido.png") center / contain no-repeat;
 }
@@ -90,9 +91,9 @@ table.sx-tabla { width: 100%; border: 0; border-collapse: separate; border-spaci
 
 .sx-chip { display: inline-flex; align-items: center; flex: none; height: 26px; padding: 0 12px; border-radius: 999px; font: 700 13px var(--font); white-space: nowrap; }
 .sx-chip--ok { background: var(--l3); color: var(--d3); }
-.sx-chip--reg { background: #fdf0d0; color: #6a4700; }
-.sx-chip--cur { background: #e1ebf8; color: #1d3e6c; }
-.sx-chip--mal { background: #fdecea; color: #b3261e; }
+.sx-chip--reg { background: var(--warn-bg); color: var(--warn-tx); }
+.sx-chip--cur { background: var(--info-bg); color: var(--info-tx); }
+.sx-chip--mal { background: var(--err-bg); color: var(--err-tx); }
 .sx-det { font-size: 15px; color: var(--text-2); }
 .sx-det b { color: var(--text); }
 .sx-vacio { color: var(--muted); }

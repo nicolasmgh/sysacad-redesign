@@ -71,7 +71,7 @@ SX.pantallas.examenes = () => {
 
 // ---------- Notas de parciales: Año | Materia | Comisión | Aula | Horarios | Notas | Inasist. | Obs. ----------
 SX.pantallas.notas = () => {
-  const { tabla, filas } = SX.interna({ partir: "Notas de parciales", foto: "banner-aula.jpg" });
+  const { tabla, filas } = SX.interna({ partir: "Notas de parciales" });
   if (!tabla) return;
   const lineas = (td, clase, fn) => {
     const t = SX.txt(td); if (!t) return;
@@ -97,7 +97,7 @@ SX.pantallas.notas = () => {
 
 // ---------- Archivos de la comisión (webComision.asp) ----------
 SX.pantallas.archivos = () => {
-  const { caja, tabla, filas } = SX.interna({ foto: "banner-aula.jpg" });
+  const { caja, tabla, filas } = SX.interna();
   if (!tabla) return;
   // Filas sin contenido (la página trae una vacía cuando no hay archivos): fuera
   for (const tr of filas) if (!SX.txt(tr)) tr.remove();
