@@ -24,8 +24,8 @@ input.sx-boton { -webkit-appearance: none; appearance: none; }
 
 /* Error de inscripción */
 .sx-alerta-ins { max-width: 640px; margin: 0 auto; display: flex; align-items: flex-start; gap: 16px; }
-.sx-alerta-ins .sx-alerta-icono { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fdecea; display: flex; align-items: center; justify-content: center; }
-.sx-alerta-ins .sx-alerta-icono svg { width: 24px; height: 24px; fill: none; stroke: #b3261e; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sx-alerta-ins .sx-alerta-icono { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--err-bg); display: flex; align-items: center; justify-content: center; }
+.sx-alerta-ins .sx-alerta-icono svg { width: 24px; height: 24px; fill: none; stroke: var(--err-tx); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .sx-alerta-ins-cuerpo { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 .sx-alerta-ins-txt { display: flex; flex-direction: column; gap: 16px; }
 .sx-alerta-ins h1 { margin: 0; font: 700 32px/1.15 var(--font); color: var(--text); }

@@ -8,6 +8,8 @@ Extensión para navegadores basados en Chromium que cambia el diseño del SYSACA
 ## Funciones
 
 - Nuevo diseño para login, menú, materias, estado académico, exámenes, notas, correlatividades, trámites e inscripciones.
+- Modo claro, oscuro o según el sistema.
+- Color Verde o Personal, con 12 colores para elegir.
 - Interruptor para volver al SYSACAD original en cualquier momento.
 - Aviso cuando hay una versión nueva.
 

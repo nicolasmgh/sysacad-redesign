@@ -8,17 +8,17 @@ html[data-sysacad="error-login"] body:has(> .sx-login) > :not(.sx-login) { displ
 .sx-alerta { margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; }
 .sx-alerta-fila { display: flex; align-items: center; gap: 16px; }
 .sx-alerta-icono {
-  flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fdecea;
+  flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--err-bg);
   display: flex; align-items: center; justify-content: center;
 }
-.sx-alerta-icono svg { width: 24px; height: 24px; fill: none; stroke: #b3261e; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sx-alerta-icono svg { width: 24px; height: 24px; fill: none; stroke: var(--err-tx); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .sx-alerta h2 { margin: 0; font: 700 32px/1.15 var(--font); color: var(--text); }
 .sx-alerta-msg { margin-top: 16px; font: 400 22px/1.4 var(--font); color: var(--text); }
 .sx-alerta-acc { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 .sx-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 18px;
-  border: 0; border-radius: 12px; background: var(--accent-deep); color: #fff; font: 700 15px var(--font);
+  border: 0; border-radius: 12px; background: var(--accent-deep); color: var(--on-accent); font: 700 15px var(--font);
   text-decoration: none; cursor: pointer;
 }
 /* Secundario: "Volver al inicio de sesión" */

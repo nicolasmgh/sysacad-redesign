@@ -1,16 +1,38 @@
 // Temas y paleta (compartido por el popup y el service worker).
 // La escala sale de OKLCH: mismo tono que el acento, se mantiene la saturación y solo cambia la luminosidad.
-// palette() es la del lienzo, copiada tal cual.
-// Modo oscuro: implementado pero apagado hasta ajustar los colores. Al pasarlo a true,
-// cambiar también el valor por defecto de sxModo a "sistema" en content.js y popup.js.
-const SX_OSCURO_LISTO = false;
+// palette() y darkPal() son las del lienzo, copiadas tal cual.
+
+// Personal: el usuario elige uno de estos 12 colores (grilla de 2 × 6 del lienzo)
+const SX_COLORES = [
+    { nombre: "Verde", color: "#48b795" },
+    { nombre: "Aero", color: "#3fa7c9" },
+    { nombre: "Azul", color: "#3a6ea5" },
+    { nombre: "Índigo", color: "#5b5fc7" },
+    { nombre: "Violeta", color: "#8a56c2" },
+    { nombre: "Fucsia", color: "#c04f9e" },
+    { nombre: "Rosa", color: "#d9607e" },
+    { nombre: "Rojo", color: "#d0544b" },
+    { nombre: "Naranja", color: "#e07b39" },
+    { nombre: "Ámbar", color: "#d9a521" },
+    { nombre: "Oliva", color: "#8a9a3b" },
+    { nombre: "Grafito", color: "#6b7a86" },
+];
+const SX_PERS_DEFECTO = "#8a56c2";
 
 const SX_TEMAS = [
     { id: "verde", nombre: "Verde", color: "#48b795", listo: true },
-    { id: "azul", nombre: "Azul", color: "#3a6ea5", listo: false },
     { id: "aero", nombre: "Aero", color: "#3fa7c9", listo: false },
+    { id: "personalizado", nombre: "Personal", color: null, listo: true }, // color: el elegido (sxPers)
     { id: "clasico", nombre: "Clásico", color: "#2747c9", listo: false },
 ];
+// Alto contraste: interruptor aparte, todavía sin pasar a las páginas
+const SX_CONTRASTE_LISTO = false;
+
+// Color de acento de un tema (Personal usa el color guardado)
+const sxColorTema = (id, pers = SX_PERS_DEFECTO) => {
+    const t = SX_TEMAS.find((x) => x.id === id) || SX_TEMAS[0];
+    return t.id === "personalizado" ? pers : t.color;
+};
 
 const sxPalette = function (hex) {
     const toLin = (c) => {
@@ -123,31 +145,35 @@ const sxDarkPalette = function (hex) {
     };
     const st = (l, cf) => back(l, C0 * cf);
     return {
+        ad: st(0.8, 0.75),
+        d2: st(0.86, 0.6),
+        d3: st(0.88, 0.45),
+        d4: st(0.86, 0.5),
+        d5: st(0.7, 0.8),
+        tint: st(0.27, 0.45),
+        fo: st(0.62, 0.85),
+        l1: st(0.3, 0.28),
+        l2: st(0.35, 0.3),
+        l3: st(0.36, 0.36),
+        l4: st(0.26, 0.16),
         bg: st(0.19, 0.12),
         sf: st(0.235, 0.14),
-        hv: st(0.28, 0.18),
         bd: st(0.33, 0.16),
         bd2: st(0.29, 0.14),
+        hv: st(0.28, 0.18),
+        sub: st(0.9, 0.25),
         tx: st(0.94, 0.05),
         tx2: st(0.78, 0.1),
         tx3: st(0.7, 0.12),
-        l1: st(0.34, 0.32),
-        l2: st(0.38, 0.34),
-        l3: st(0.36, 0.36),
-        l4: st(0.26, 0.16),
-        d3: st(0.88, 0.45),
-        d4: st(0.86, 0.5),
-        at: st(0.8, 0.75),
-        fo: st(0.62, 0.85),
+        onad: st(0.22, 0.4),
     };
 };
 
-// Variables CSS de la extensión a partir de un tema
-const sxVarsTema = (id) => {
-    const t = SX_TEMAS.find((x) => x.id === id) || SX_TEMAS[0];
-    const P = sxPalette(t.color);
+// Variables CSS de la extensión a partir de un color de acento
+const sxVarsTema = (color) => {
+    const P = sxPalette(color);
     return {
-        "--accent": t.color,
+        "--accent": color,
         "--accent-deep": P.ad,
         "--tint": P.tint,
         "--d2": P.d2,
@@ -167,27 +193,32 @@ const sxVarsTema = (id) => {
     };
 };
 
-// Variables del modo oscuro (se aplican encima de las del tema)
-const sxVarsOscuro = (id) => {
-    const t = SX_TEMAS.find((x) => x.id === id) || SX_TEMAS[0];
-    const D = sxDarkPalette(t.color);
+// Variables del modo oscuro (se aplican encima de las del tema). base.css tiene las mismas para el Verde.
+const sxVarsOscuro = (color) => {
+    const D = sxDarkPalette(color);
     return {
-        "--bg": D.bg,
-        "--panel": D.sf,
-        "--hover": D.hv,
-        "--line": D.bd,
-        "--line-2": D.bd2,
-        "--text": D.tx,
-        "--text-2": D.tx2,
-        "--muted": D.tx3,
+        "--accent-deep": D.ad,
+        "--accent-text": D.ad,
+        "--on-accent": D.onad,
+        "--tint": D.tint,
+        "--d2": D.d2,
+        "--d3": D.d3,
+        "--d4": D.d4,
+        "--focus": D.d5,
+        "--fo": D.fo,
         "--field": D.l1,
         "--l2": D.l2,
         "--l3": D.l3,
         "--l4": D.l4,
-        "--d3": D.d3,
-        "--d4": D.d4,
-        "--accent-text": D.at,
-        "--fo": D.fo,
+        "--hover": D.hv,
+        "--bg": D.bg,
+        "--panel": D.sf,
+        "--line": D.bd,
+        "--line-2": D.bd2,
+        "--sub": D.sub,
+        "--text": D.tx,
+        "--text-2": D.tx2,
+        "--muted": D.tx3,
     };
 };
 

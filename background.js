@@ -61,12 +61,12 @@ const chequear = async (forzar = false) => {
   return ok;
 };
 
-chrome.runtime.onInstalled.addListener(async () => {
-  // Si quedó guardado un tema que todavía no está terminado, volver a Verde
+chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
+  // Si quedó guardado un tema que todavía no está terminado (o que ya no existe, como el Azul), volver a Verde
   const { sxTema } = await chrome.storage.local.get("sxTema");
   if (sxTema && !SX_TEMAS.find((t) => t.id === sxTema)?.listo) await chrome.storage.local.set({ sxTema: "verde", sxTemaVars: null, sxOscuroVars: null });
-  // Mismo criterio con el modo oscuro mientras no esté terminado
-  if (!SX_OSCURO_LISTO) await chrome.storage.local.set({ sxModo: "claro" });
+  // Hasta la 0.6.0 el modo quedaba fijo en "claro" porque el oscuro estaba apagado: pasar a "sistema", el valor por defecto
+  if (reason === "update" && previousVersion && mayor("0.6.0", previousVersion)) await chrome.storage.local.set({ sxModo: "sistema" });
   await registrar();
   chrome.alarms.create("sx-actualizacion", { periodInMinutes: INTERVALO });
   chequear();

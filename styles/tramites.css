@@ -9,7 +9,7 @@
   border: 1.5px solid var(--accent-deep); background: var(--panel); color: var(--accent-text);
 }
 .sx-boton:hover { background: var(--field); }
-.sx-boton--pri { background: var(--accent-deep); color: #fff; }
+.sx-boton--pri { background: var(--accent-deep); color: var(--on-accent); }
 .sx-boton--pri:hover { background: var(--d2); }
 .sx-boton--sm { height: 36px; padding: 0 14px; border-radius: 10px; font-size: 14px; }
 .sx-boton--grande { height: 54px; border-radius: 14px; font-size: 16px; margin-top: 8px; width: 100%; }
@@ -18,7 +18,7 @@
 /* Contraseña */
 .sx-form { margin: 0; }
 .sx-panel--form { max-width: 520px; margin: 0 auto; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
-.sx-indicacion { padding: 14px 16px; border-radius: 14px; color: #4a3200; background: #fdf0d0; font: italic 400 15px/1.5 var(--font); }
+.sx-indicacion { padding: 14px 16px; border-radius: 14px; color: var(--nota-tx); background: var(--warn-bg); font: italic 400 15px/1.5 var(--font); }
 .sx-indicacion b { font-weight: 400; }
 .sx-grupo-campo { display: flex; flex-direction: column; gap: 8px; }
 .sx-lbl { font: 700 15px var(--font); color: var(--text); }
@@ -35,8 +35,8 @@ input.sx-campo:focus { outline: none; border-color: var(--focus); background: va
 .sx-panel--texto { padding: 28px 32px; }
 .sx-ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font: 400 16px/1.5 var(--font); }
 .sx-ul li::marker { color: var(--accent-text); }
-.sx-nota { padding: 28px 32px; border-radius: 20px; background: #fdf0d0; color: #4a3200; }
-.sx-nota .sx-ul li::marker { color: #4a3200; }
+.sx-nota { padding: 28px 32px; border-radius: 20px; background: var(--warn-bg); color: var(--nota-tx); }
+.sx-nota .sx-ul li::marker { color: var(--nota-tx); }
 .sx-nota-tit { margin: 0 0 12px; padding: 0; font: 700 17px var(--font); list-style: none; }
 
 /* Avisos */

@@ -30,21 +30,21 @@ if (repo) {
     $("issues").hidden = $("github").hidden = true; // repo sin configurar en config.js
 }
 
-// Colores del popup según el tema y el modo
+// Colores del popup según el tema y el modo (tablero "Popup v2" del lienzo)
 let temaActual = "verde";
-let modoActual = "claro";
+let persActual = SX_PERS_DEFECTO;
+let modoActual = "sistema";
 const sistema = matchMedia("(prefers-color-scheme: dark)");
-const pintar = (id = temaActual) => {
-    temaActual = id;
-    const t = SX_TEMAS.find((x) => x.id === id) || SX_TEMAS[0];
-    const P = sxPalette(t.color);
-    const oscuro =
-        sxModoEfectivo(id, modoActual, sistema.matches) === "oscuro";
+const esOscuro = () => sxModoEfectivo(temaActual, modoActual, sistema.matches) === "oscuro";
+const pintar = () => {
+    const color = sxColorTema(temaActual, persActual);
+    const P = sxPalette(color);
+    const oscuro = esOscuro();
     const vars = { "--ad": P.ad, "--bg": P.bg, "--bd": P.bd, "--fo": P.fo };
     if (oscuro) {
-        const D = sxDarkPalette(t.color);
+        const D = sxDarkPalette(color);
         Object.assign(vars, {
-            "--bg": D.bg, "--sf": D.sf, "--hv": D.hv, "--bd": D.bd,
+            "--bg": D.bg, "--sf": D.sf, "--hv": D.hv, "--bd": D.bd, "--fo": D.fo,
             "--tx": D.tx, "--tx2": D.tx2, "--seg": D.bg, "--swoff": "#4a5551",
             "--ibg": "#1c2c45", "--itx": "#c9dcf6", "--ibt": "#3a6ea5",
             "--segsel": D.l4, "--segsel-tx": D.tx,
@@ -54,8 +54,31 @@ const pintar = (id = temaActual) => {
     st.cssText = "";
     for (const [k, v] of Object.entries(vars)) st.setProperty(k, v);
     document.documentElement.style.colorScheme = oscuro ? "dark" : "light";
+    // Borde del tema elegido y muestra de Personal (el anillo interior toma el fondo de la tarjeta)
+    botones.forEach((b) => {
+        const t = SX_TEMAS.find((x) => x.id === b.dataset.id);
+        const c = sxColorTema(t.id, persActual);
+        b.style.setProperty("--sel", oscuro ? sxDarkPalette(c).ad : sxPalette(c).ad);
+        if (t.id === "personalizado") {
+            const fondo = oscuro ? sxDarkPalette(c).sf : "#ffffff";
+            b.firstChild.style.boxShadow = `inset 0 0 0 7px ${fondo}, inset 0 0 0 30px ${c}`;
+        }
+    });
+    colores.forEach((b) => b.style.setProperty("--sel", sxPalette(b.dataset.color).ad));
 };
 sistema.addEventListener("change", () => pintar());
+
+// Guarda la elección: las pestañas abiertas se recolorean solas (content.js escucha estas claves)
+const guardar = () => {
+    const verde = temaActual === "verde";
+    const color = sxColorTema(temaActual, persActual);
+    chrome.storage.local.set({
+        sxTema: temaActual,
+        sxPers: persActual,
+        sxTemaVars: verde ? null : sxVarsTema(color),
+        sxOscuroVars: verde ? null : sxVarsOscuro(color),
+    });
+};
 
 // Modo claro / oscuro / sistema
 const modos = [...document.querySelectorAll(".pp-modo")];
@@ -67,14 +90,9 @@ const marcarModo = () => {
             : b.dataset.modo === modoActual;
         b.setAttribute("aria-checked", String(sel));
         b.tabIndex = sel ? 0 : -1;
-        const pronto = !SX_OSCURO_LISTO && b.dataset.modo !== "claro";
-        b.disabled = clasico || pronto;
-        b.title = pronto ? "Próximamente" : "";
+        b.disabled = clasico;
     });
     $("nota-clasico").hidden = !clasico;
-    // Aviso mientras haya temas o modos sin terminar
-    $("nota-pronto").hidden =
-        clasico || (SX_OSCURO_LISTO && SX_TEMAS.every((t) => t.listo));
 };
 const elegirModo = (modo) => {
     modoActual = modo;
@@ -85,18 +103,6 @@ const elegirModo = (modo) => {
 modos.forEach((b) =>
     b.addEventListener("click", () => elegirModo(b.dataset.modo)),
 );
-$("modos").addEventListener("keydown", (e) => {
-    const habilitados = modos.filter((b) => !b.disabled);
-    const i = habilitados.indexOf(document.activeElement);
-    if (i < 0 || !["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key))
-        return;
-    e.preventDefault();
-    const j =
-        (i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) + habilitados.length) %
-        habilitados.length;
-    habilitados[j].focus();
-    elegirModo(habilitados[j].dataset.modo);
-});
 
 // Interruptor
 const pintarEstado = (on) => {
@@ -104,52 +110,83 @@ const pintarEstado = (on) => {
     $("estado-tit").textContent = on
         ? "Rediseño activado"
         : "Rediseño desactivado";
+    $("estado-txt").textContent = on
+        ? "Desactivalo para ver el SYSACAD original."
+        : "Estás viendo el SYSACAD original.";
     $("temas").classList.toggle("pp-apagado", !on);
 };
 
-// Temas
+// Temas: Verde, Aero, Personal, Clásico
 const botones = SX_TEMAS.map((t) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "pp-tema";
     b.setAttribute("role", "radio");
     b.dataset.id = t.id;
-    const ad = sxPalette(t.color).ad;
-    b.style.setProperty("--sel", ad);
     const m = document.createElement("span");
     m.className = "pp-muestra";
     m.setAttribute("aria-hidden", "true");
-    m.style.background = `linear-gradient(135deg, ${t.color} 0 50%, ${ad} 50% 100%)`;
+    m.style.background =
+        t.id === "personalizado"
+            ? "conic-gradient(#d0544b, #d9a521, #48b795, #3fa7c9, #5b5fc7, #c9578f, #d0544b)"
+            : `linear-gradient(135deg, ${t.color} 0 50%, ${sxPalette(t.color).ad} 50% 100%)`;
     b.append(m, t.nombre);
     if (t.listo) b.addEventListener("click", () => elegir(t.id));
     else {
         b.disabled = true;
         b.title = "Próximamente";
-    } // temas todavía sin diseñar
+    } // temas todavía sin pasar al código
     $("grilla").append(b);
     return b;
 });
-const marcar = (id) =>
+const marcar = () => {
     botones.forEach((b) => {
-        const sel = b.dataset.id === id;
+        const sel = b.dataset.id === temaActual;
         b.setAttribute("aria-checked", String(sel));
         b.tabIndex = sel ? 0 : -1;
     });
-const elegir = (id) => {
-    pintar(id);
-    marcar(id);
-    marcarModo();
-    // Las pestañas abiertas se recolorean solas (content.js escucha estas claves)
-    chrome.storage.local.set({
-        sxTema: id,
-        sxTemaVars: id === "verde" ? null : sxVarsTema(id),
-        sxOscuroVars: id === "verde" ? null : sxVarsOscuro(id),
-    });
+    $("pers").hidden = temaActual !== "personalizado";
 };
-// Flechas dentro del grupo de radios
-$("grilla").addEventListener("keydown", (e) => {
-    const listos = botones.filter((b) => !b.disabled);
-    const i = listos.indexOf(document.activeElement);
+const elegir = (id) => {
+    temaActual = id;
+    marcar();
+    marcarModo();
+    marcarColor();
+    pintar();
+    guardar();
+};
+
+// Personal: 12 colores
+const colores = SX_COLORES.map(({ nombre, color }) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pp-color";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-label", nombre);
+    b.title = nombre;
+    b.dataset.color = color;
+    b.style.background = color;
+    b.addEventListener("click", () => elegirColor(color));
+    $("colores").append(b);
+    return b;
+});
+const marcarColor = () =>
+    colores.forEach((b) => {
+        const sel = b.dataset.color === persActual;
+        b.setAttribute("aria-checked", String(sel));
+        b.tabIndex = sel ? 0 : -1;
+    });
+const elegirColor = (color) => {
+    persActual = color;
+    marcarColor();
+    pintar();
+    guardar();
+};
+
+// Flechas dentro de los grupos de radios
+const flechas = (lista, alElegir) => (e) => {
+    const habilitados = lista().filter((b) => !b.disabled);
+    const i = habilitados.indexOf(document.activeElement);
     if (
         i < 0 ||
         !["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)
@@ -159,11 +196,27 @@ $("grilla").addEventListener("keydown", (e) => {
     const j =
         (i +
             (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) +
-            listos.length) %
-        listos.length;
-    listos[j].focus();
-    elegir(listos[j].dataset.id);
-});
+            habilitados.length) %
+        habilitados.length;
+    habilitados[j].focus();
+    alElegir(habilitados[j]);
+};
+$("grilla").addEventListener("keydown", flechas(() => botones, (b) => elegir(b.dataset.id)));
+$("colores").addEventListener("keydown", flechas(() => colores, (b) => elegirColor(b.dataset.color)));
+$("modos").addEventListener("keydown", flechas(() => modos, (b) => elegirModo(b.dataset.modo)));
+
+// Alto contraste: el interruptor ya está en el diseño, pero las páginas todavía no lo aplican
+if (!SX_CONTRASTE_LISTO) {
+    $("hc").disabled = true;
+    $("hc").title = "Próximamente";
+    $("hc-txt").textContent = "Próximamente.";
+} else {
+    $("hc").addEventListener("click", () => {
+        const on = $("hc").getAttribute("aria-checked") !== "true";
+        $("hc").setAttribute("aria-checked", String(on));
+        chrome.storage.local.set({ sxContraste: on });
+    });
+}
 
 $("sw").addEventListener("click", async () => {
     const on = $("sw").getAttribute("aria-checked") !== "true";
@@ -224,16 +277,20 @@ $("buscar").addEventListener("click", async () => {
 
 // Estado inicial
 chrome.storage.local
-    .get(["sxActivo", "sxTema", "sxModo", "sxRelease"])
-    .then(({ sxActivo = true, sxTema = "verde", sxModo = "claro", sxRelease }) => {
-        modoActual = SX_OSCURO_LISTO ? sxModo : "claro"; // oscuro todavía apagado
+    .get(["sxActivo", "sxTema", "sxPers", "sxModo", "sxContraste", "sxRelease"])
+    .then(({ sxActivo = true, sxTema = "verde", sxPers = SX_PERS_DEFECTO, sxModo = "sistema", sxContraste = false, sxRelease }) => {
+        modoActual = sxModo;
+        persActual = SX_COLORES.some((c) => c.color === sxPers) ? sxPers : SX_PERS_DEFECTO;
         pintarEstado(sxActivo);
+        if (SX_CONTRASTE_LISTO) $("hc").setAttribute("aria-checked", String(sxContraste));
         if (!SX_TEMAS.find((t) => t.id === sxTema)?.listo)
-            elegir("verde"); // tema guardado que todavía no existe
+            elegir("verde"); // tema guardado que todavía no existe (o el Azul, que se sacó)
         else {
-            pintar(sxTema);
-            marcar(sxTema);
+            temaActual = sxTema;
+            marcar();
             marcarModo();
+            marcarColor();
+            pintar();
         }
         mostrarUpdate(sxRelease);
     });
