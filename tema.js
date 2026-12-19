@@ -2,9 +2,8 @@
 // La escala sale de OKLCH: mismo tono que el acento, se mantiene la saturación y solo cambia la luminosidad.
 // palette() y darkPal() son las del lienzo, copiadas tal cual.
 
-// Personal: el usuario elige uno de estos 12 colores (grilla de 2 × 6 del lienzo)
+// Personal: el usuario elige uno de estos 12 colores (grilla de 2 × 6 del lienzo). Sin Verde: ya es un tema.
 const SX_COLORES = [
-    { nombre: "Verde", color: "#48b795" },
     { nombre: "Aero", color: "#3fa7c9" },
     { nombre: "Azul", color: "#3a6ea5" },
     { nombre: "Índigo", color: "#5b5fc7" },
@@ -15,6 +14,7 @@ const SX_COLORES = [
     { nombre: "Naranja", color: "#e07b39" },
     { nombre: "Ámbar", color: "#d9a521" },
     { nombre: "Oliva", color: "#8a9a3b" },
+    { nombre: "Marrón", color: "#9c6b4e" },
     { nombre: "Grafito", color: "#6b7a86" },
 ];
 const SX_PERS_DEFECTO = "#8a56c2";

@@ -280,7 +280,9 @@ chrome.storage.local
     .get(["sxActivo", "sxTema", "sxPers", "sxModo", "sxContraste", "sxRelease"])
     .then(({ sxActivo = true, sxTema = "verde", sxPers = SX_PERS_DEFECTO, sxModo = "sistema", sxContraste = false, sxRelease }) => {
         modoActual = sxModo;
-        persActual = SX_COLORES.some((c) => c.color === sxPers) ? sxPers : SX_PERS_DEFECTO;
+        // Un color que ya no está en la lista (el Verde, que se sacó de Personal) vuelve al de por defecto
+        const persVieja = !SX_COLORES.some((c) => c.color === sxPers);
+        persActual = persVieja ? SX_PERS_DEFECTO : sxPers;
         pintarEstado(sxActivo);
         if (SX_CONTRASTE_LISTO) $("hc").setAttribute("aria-checked", String(sxContraste));
         if (!SX_TEMAS.find((t) => t.id === sxTema)?.listo)
@@ -291,6 +293,7 @@ chrome.storage.local
             marcarModo();
             marcarColor();
             pintar();
+            if (persVieja && sxTema === "personalizado") guardar(); // recolorea las pestañas con el nuevo color
         }
         mostrarUpdate(sxRelease);
     });
