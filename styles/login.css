@@ -16,6 +16,17 @@ html[data-sysacad="login"] body > p { display: none; }
 }
 .sx-foto::before { content: ""; position: absolute; inset: 0; background: var(--tint); opacity: .75; }
 .sx-foto img { position: relative; width: 100%; max-width: 380px; height: auto; }
+/* Clásico: sin foto, logo 3D de la UTN y el nombre de la facultad (solo se ven con html.sx-clasico) */
+.sx-foto .sx-logo-clasico, .sx-foto-txt { display: none; }
+.sx-foto { flex-direction: column; }
+html.sx-clasico .sx-foto { background: none; }
+html.sx-clasico .sx-foto .sx-logo { display: none; }
+html.sx-clasico .sx-foto .sx-logo-clasico { display: block; width: auto; max-width: none; height: 220px; }
+html.sx-clasico .sx-foto-txt {
+  display: block; position: relative; margin-top: 18px; text-align: center;
+  font: 700 24px/1.3 var(--font-tit); color: var(--ban-tx);
+}
+@media (max-width: 640px) { html.sx-clasico .sx-foto .sx-logo-clasico { height: 150px; } }
 
 /* Derecha: hoja */
 .sx-hoja {
@@ -30,7 +41,7 @@ html[data-sysacad="login"] body > p { display: none; }
 }
 .sx-col { position: relative; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px; }
 
-.sx-marca { margin: 0; font-size: 36px; line-height: 1; letter-spacing: .01em; color: var(--accent-text); font-family: var(--font); }
+.sx-marca { margin: 0; font-size: 36px; line-height: 1; letter-spacing: .01em; color: var(--accent-text); font-family: var(--font-tit); }
 .sx-marca b { font-weight: 900; }
 .sx-marca span { font-weight: 400; }
 
@@ -111,3 +122,10 @@ html[data-sysacad="login"] body > p { display: none; }
 html.sx-oscuro .sx-col select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%23e8ecea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
 }
+
+html.sx-clasico .sx-marca b, html.sx-clasico .sx-marca span { font-weight: 700; }
+
+/* Alto contraste: campos con borde */
+html.sx-contraste .sx-col input[type="text"], html.sx-contraste .sx-col input[type="password"], html.sx-contraste .sx-col select { border-color: var(--text); }
+html.sx-contraste .sx-alerta-icono { box-shadow: inset 0 0 0 2px currentColor; color: var(--err-tx); }
+html.sx-contraste .sx-foto { background: #000; }

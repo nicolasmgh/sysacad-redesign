@@ -25,9 +25,20 @@
   margin-top: 36px; font: 900 36px/1 var(--font); letter-spacing: .01em; color: var(--accent-text);
 }
 
+/* Clásico: logo 3D de costado en lugar del contorno */
+@keyframes sx-relleno-loop { 0% { clip-path: inset(100% 0 0 0); opacity: 1 } 60%, 80% { clip-path: inset(0 0 0 0); opacity: 1 } 100% { clip-path: inset(0 0 0 0); opacity: 0 } }
+#sx-carga .sx-sim3d { display: none; position: relative; height: 180px; aspect-ratio: 240 / 286; }
+#sx-carga .sx-sim3d img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#sx-carga .sx-sim3d-base { opacity: .18; }
+#sx-carga .sx-sim3d-rell { clip-path: inset(100% 0 0 0); }
+html.sx-clasico #sx-carga .sx-sim { display: none; }
+html.sx-clasico #sx-carga .sx-sim3d { display: block; }
+#sx-carga.cargando .sx-sim3d-rell { animation: sx-relleno-loop 2.4s ease-in-out infinite; }
+#sx-carga.rellenando .sx-sim3d-rell { animation: sx-relleno .9s ease-in-out forwards; }
+
 /* Sin animación: símbolo estático (relleno y contorno completos) */
 @media (prefers-reduced-motion: reduce) {
   #sx-carga, #sx-carga * { animation: none !important; transition: none !important; }
   #sx-carga .trazo { stroke-dashoffset: 0; }
-  #sx-carga .rell { clip-path: inset(0 0 0 0); }
+  #sx-carga .rell, #sx-carga .sx-sim3d-rell { clip-path: inset(0 0 0 0); }
 }

@@ -1,6 +1,7 @@
 @font-face { font-family: "Red Hat Display"; font-weight: 400; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Red Hat Display"; font-weight: 500; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Red Hat Display"; font-weight: 700; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Comic Neue"; font-weight: 700; src: url("chrome-extension://__MSG_@@extension_id__/fonts/ComicNeue-Bold.woff2") format("woff2"); }
 @font-face { font-family: "Red Hat Display"; font-weight: 900; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Black.woff2") format("woff2"); }
 
 :root {
@@ -31,6 +32,9 @@
   --err-bg: #fdecea;  --err-tx: #b3261e;
   --ban-foto: .2;           /* opacidad de la foto del banner */
   --ban-sim: .1;            /* opacidad del símbolo grande del banner */
+  --ban-tx: #fff;           /* título y "Volver" del banner */
+  --bw: 1px;                /* grosor de bordes (2px en alto contraste) */
+  --font-tit: var(--font);  /* marca y títulos del banner (Comic Neue en el Clásico) */
   /* Fijos (no dependen del tema) */
   --panel: #fff;
   --text: #14201b;
@@ -72,6 +76,19 @@ html.sx-oscuro {
   --ban-foto: .16;
   --ban-sim: .08;
 }
+
+/* Tema Clásico (solo claro). Los colores llegan de content.js (sxVarsClasico); acá va lo que necesita
+   la URL de la extensión: la textura de papel del fondo y del banner. */
+html.sx-clasico {
+  --bg: #fff url("chrome-extension://__MSG_@@extension_id__/img/textura.png") repeat;
+  --tint: url("chrome-extension://__MSG_@@extension_id__/img/textura.png") repeat #dee8fe;
+  --font-tit: "Comic Neue", "Comic Sans MS", cursive;
+}
+html.sx-clasico body { background-image: url("chrome-extension://__MSG_@@extension_id__/img/textura.png") !important; }
+
+/* Alto contraste: los colores llegan de content.js (sxVarsContraste); acá, lo que no es color */
+html.sx-contraste .sx-chip { box-shadow: inset 0 0 0 2px currentColor; }
+html.sx-contraste a.sx-lnk, html.sx-contraste a.sx-volver { text-decoration: underline; }
 
 /* Loader: oculta hasta terminar de reordenar (el fondo evita el flash blanco) */
 html:not(.sx-ready) { visibility: hidden; background: var(--bg); }

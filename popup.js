@@ -34,12 +34,16 @@ if (repo) {
 let temaActual = "verde";
 let persActual = SX_PERS_DEFECTO;
 let modoActual = "sistema";
+let contrasteActual = false;
 const sistema = matchMedia("(prefers-color-scheme: dark)");
-const esOscuro = () => sxModoEfectivo(temaActual, modoActual, sistema.matches) === "oscuro";
+// Con alto contraste el Clásico no aplica, así que el modo vuelve a contar
+const soloClaro = () => temaActual === "clasico" && !contrasteActual;
+const esOscuro = () => sxModoEfectivo(soloClaro() ? "clasico" : "", modoActual, sistema.matches) === "oscuro";
 const pintar = () => {
     const color = sxColorTema(temaActual, persActual);
     const P = sxPalette(color);
     const oscuro = esOscuro();
+    const hc = contrasteActual;
     const vars = { "--ad": P.ad, "--bg": P.bg, "--bd": P.bd, "--fo": P.fo };
     if (oscuro) {
         const D = sxDarkPalette(color);
@@ -50,6 +54,15 @@ const pintar = () => {
             "--segsel": D.l4, "--segsel-tx": D.tx,
         });
     }
+    // Alto contraste (Popup v2 del lienzo): blanco y negro, bordes de 2 px
+    if (hc) {
+        const N = oscuro ? "#000000" : "#ffffff", T = oscuro ? "#ffffff" : "#000000";
+        Object.assign(vars, {
+            "--ad": oscuro ? P.ad : P.d3, "--bg": N, "--sf": N, "--tx": T, "--tx2": T, "--bd": T, "--bw": "2px",
+            "--seg": N, "--hv": oscuro ? "#222222" : "#eeeeee", "--fo": T,
+            "--segsel": T, "--segsel-tx": N, "--ibg": N, "--itx": T, "--ibt": T,
+        });
+    }
     const st = document.documentElement.style;
     st.cssText = "";
     for (const [k, v] of Object.entries(vars)) st.setProperty(k, v);
@@ -58,13 +71,13 @@ const pintar = () => {
     botones.forEach((b) => {
         const t = SX_TEMAS.find((x) => x.id === b.dataset.id);
         const c = sxColorTema(t.id, persActual);
-        b.style.setProperty("--sel", oscuro ? sxDarkPalette(c).ad : sxPalette(c).ad);
+        b.style.setProperty("--sel", hc ? (oscuro ? "#ffffff" : "#000000") : oscuro ? sxDarkPalette(c).ad : sxPalette(c).ad);
         if (t.id === "personalizado") {
-            const fondo = oscuro ? sxDarkPalette(c).sf : "#ffffff";
+            const fondo = hc && oscuro ? "#000000" : oscuro ? sxDarkPalette(c).sf : "#ffffff";
             b.firstChild.style.boxShadow = `inset 0 0 0 7px ${fondo}, inset 0 0 0 30px ${c}`;
         }
     });
-    colores.forEach((b) => b.style.setProperty("--sel", sxPalette(b.dataset.color).ad));
+    colores.forEach((b) => b.style.setProperty("--sel", hc ? (oscuro ? "#ffffff" : "#000000") : sxPalette(b.dataset.color).ad));
 };
 sistema.addEventListener("change", () => pintar());
 
@@ -75,15 +88,17 @@ const guardar = () => {
     chrome.storage.local.set({
         sxTema: temaActual,
         sxPers: persActual,
-        sxTemaVars: verde ? null : sxVarsTema(color),
+        sxTemaVars: verde ? null : temaActual === "clasico" ? sxVarsClasico() : sxVarsTema(color),
         sxOscuroVars: verde ? null : sxVarsOscuro(color),
+        sxContrasteVars: sxVarsContraste(color, false),
+        sxContrasteOscuroVars: sxVarsContraste(color, true),
     });
 };
 
 // Modo claro / oscuro / sistema
 const modos = [...document.querySelectorAll(".pp-modo")];
 const marcarModo = () => {
-    const clasico = temaActual === "clasico";
+    const clasico = soloClaro();
     modos.forEach((b) => {
         const sel = clasico
             ? b.dataset.modo === "claro"
@@ -93,6 +108,7 @@ const marcarModo = () => {
         b.disabled = clasico;
     });
     $("nota-clasico").hidden = !clasico;
+    $("nota-contraste").hidden = !(temaActual === "clasico" && contrasteActual);
 };
 const elegirModo = (modo) => {
     modoActual = modo;
@@ -205,75 +221,22 @@ $("grilla").addEventListener("keydown", flechas(() => botones, (b) => elegir(b.d
 $("colores").addEventListener("keydown", flechas(() => colores, (b) => elegirColor(b.dataset.color)));
 $("modos").addEventListener("keydown", flechas(() => modos, (b) => elegirModo(b.dataset.modo)));
 
-// Alto contraste: el interruptor ya está en el diseño, pero las páginas todavía no lo aplican
+// Alto contraste: interruptor aparte (vale para cualquier color y modo; con el Clásico, se ve el tema normal)
+const pintarContraste = () => $("hc").setAttribute("aria-checked", String(contrasteActual));
 if (!SX_CONTRASTE_LISTO) {
     $("hc").disabled = true;
     $("hc").title = "Próximamente";
     $("hc-txt").textContent = "Próximamente.";
 } else {
     $("hc").addEventListener("click", () => {
-        const on = $("hc").getAttribute("aria-checked") !== "true";
-        $("hc").setAttribute("aria-checked", String(on));
-        chrome.storage.local.set({ sxContraste: on });
+        contrasteActual = !contrasteActual;
+        pintarContraste();
+        marcarModo();
+        pintar();
+        guardar(); // por si las variables del contraste todavía no estaban guardadas
+        chrome.storage.local.set({ sxContraste: contrasteActual });
     });
 }
-
-$("sw").addEventListener("click", async () => {
-    const on = $("sw").getAttribute("aria-checked") !== "true";
-    pintarEstado(on);
-    await chrome.storage.local.set({ sxActivo: on }); // el service worker registra/quita los scripts y recarga las pestañas
-});
-
-const mayor = (a, b) => {
-    const x = String(a).split(".").map(Number),
-        y = String(b).split(".").map(Number);
-    for (let i = 0; i < Math.max(x.length, y.length); i++)
-        if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
-    return false;
-};
-let urlRelease = null;
-$("update-link").addEventListener("click", (e) => {
-    e.preventDefault();
-    if (urlRelease) abrir(urlRelease)(e);
-});
-const mostrarUpdate = (sxRelease) => {
-    const hay = !!sxRelease && mayor(sxRelease.version, version);
-    if (hay) {
-        $("update-version").textContent = sxRelease.version;
-        urlRelease = sxRelease.url;
-    }
-    $("update").hidden = !hay;
-    return hay;
-};
-
-// Buscar actualizaciones a mano (el service worker consulta GitHub)
-if (!repo) $("buscar").hidden = true;
-let aviso;
-$("buscar").addEventListener("click", async () => {
-    const b = $("buscar");
-    clearTimeout(aviso);
-    b.disabled = true;
-    b.classList.add("pp-girando");
-    $("version").textContent = "Buscando actualizaciones…";
-    let r;
-    try {
-        r = await chrome.runtime.sendMessage({ tipo: "chequear" });
-    } catch {
-        r = { ok: false };
-    }
-    const { sxRelease } = await chrome.storage.local.get("sxRelease");
-    const hay = mostrarUpdate(sxRelease);
-    b.disabled = false;
-    b.classList.remove("pp-girando");
-    $("version").textContent = !r?.ok
-        ? "No se pudo conectar"
-        : hay
-          ? "Hay una versión nueva"
-          : "Estás al día";
-    aviso = setTimeout(() => {
-        $("version").textContent = "Versión " + version;
-    }, 3000);
-});
 
 // Estado inicial
 chrome.storage.local
@@ -284,7 +247,8 @@ chrome.storage.local
         const persVieja = !SX_COLORES.some((c) => c.color === sxPers);
         persActual = persVieja ? SX_PERS_DEFECTO : sxPers;
         pintarEstado(sxActivo);
-        if (SX_CONTRASTE_LISTO) $("hc").setAttribute("aria-checked", String(sxContraste));
+        contrasteActual = SX_CONTRASTE_LISTO && sxContraste;
+        pintarContraste();
         if (!SX_TEMAS.find((t) => t.id === sxTema)?.listo)
             elegir("verde"); // tema guardado que todavía no existe (o el Azul, que se sacó)
         else {

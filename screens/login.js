@@ -10,7 +10,11 @@ SX.pantallas.login = async () => {
   const wrap = document.createElement("div");
   wrap.className = "sx-login";
   wrap.innerHTML = `
-    <div class="sx-foto"><img src="${u("img/logo-claro.png")}" alt="UTN Facultad Regional Delta"></div>
+    <div class="sx-foto">
+      <img class="sx-logo" src="${u("img/logo-claro.png")}" alt="UTN Facultad Regional Delta">
+      <img class="sx-logo-clasico" src="${u("img/utn-3d.png")}" alt="">
+      <div class="sx-foto-txt">Universidad Tecnológica Nacional<br>Facultad Regional Delta</div>
+    </div>
     <div class="sx-hoja">
       <img class="sx-agua" src="${u("img/simbolo.png")}" alt="" aria-hidden="true">
       <div class="sx-col">

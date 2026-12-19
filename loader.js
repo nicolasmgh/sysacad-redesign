@@ -4,6 +4,8 @@
 // Fases: .cargando (loop del contorno, sigue mientras la página carga) -> .rellenando (relleno de abajo
 // hacia arriba, recién cuando la página terminó de cargar y de reordenarse) -> fundido.
 // Al enviar el formulario de login no hace nada (queda como el original).
+// En el tema Clásico, en vez del contorno va el logo 3D de la UTN (de costado, como en el menú): un fantasma
+// tenue que se llena de abajo hacia arriba en loop, y al final se llena entero (mismas fases).
 const SXLoader = (() => {
   const RETARDO = 280;   // ms antes de mostrar algo
   const RELLENO = 900;   // ms del relleno
@@ -36,6 +38,10 @@ const SXLoader = (() => {
         <path class="rell" d="${D}"/>
         <path class="trazo" d="${D}" pathLength="1"/>
       </svg>
+      <div class="sx-sim3d" aria-hidden="true">
+        <img class="sx-sim3d-base" src="${chrome.runtime.getURL("img/utn-3d.png")}" alt="">
+        <img class="sx-sim3d-rell" src="${chrome.runtime.getURL("img/utn-3d.png")}" alt="">
+      </div>
       <div class="sx-carga-txt" aria-hidden="true">SYSACAD</div>`;
     document.documentElement.appendChild(nodo); // fuera del body: el reordenado del DOM no lo toca
     return nodo;
