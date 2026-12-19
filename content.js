@@ -12,16 +12,22 @@ const SX = {
   let cfg = {};
   const aplicar = () => {
     // Por defecto se sigue al sistema, como en el diseño
-    const { sxTema = "verde", sxModo = "sistema", sxTemaVars, sxOscuroVars } = cfg;
-    // Mismo criterio que sxModoEfectivo (tema.js): Clásico es solo claro
-    const oscuro = sxTema !== "clasico" && (sxModo === "oscuro" || (sxModo === "sistema" && sistema.matches));
+    const { sxTema = "verde", sxModo = "sistema", sxTemaVars, sxOscuroVars, sxContraste = false, sxContrasteVars, sxContrasteOscuroVars } = cfg;
+    // Mismo criterio que el lienzo: el alto contraste pisa al Clásico, y el Clásico es solo claro
+    const clasico = sxTema === "clasico" && !sxContraste;
+    const oscuro = !clasico && (sxModo === "oscuro" || (sxModo === "sistema" && sistema.matches));
     const st = html.style;
     for (let i = st.length - 1; i >= 0; i--) if (st[i].startsWith("--")) st.removeProperty(st[i]);
-    // Verde usa los valores de base.css (claro en :root, oscuro en html.sx-oscuro); Personal, variables en línea
-    for (const [k, v] of Object.entries({ ...(sxTemaVars || {}), ...(oscuro ? sxOscuroVars || {} : {}) })) st.setProperty(k, v);
+    // Verde usa los valores de base.css (claro en :root, oscuro en html.sx-oscuro); los demás, variables en línea.
+    // Con contraste, sus variables van encima de todo.
+    const vars = { ...(sxTemaVars || {}), ...(oscuro ? sxOscuroVars || {} : {}) };
+    if (sxContraste) Object.assign(vars, (oscuro ? sxContrasteOscuroVars : sxContrasteVars) || {});
+    for (const [k, v] of Object.entries(vars)) st.setProperty(k, v);
     html.classList.toggle("sx-oscuro", oscuro);
+    html.classList.toggle("sx-clasico", clasico);
+    html.classList.toggle("sx-contraste", !!sxContraste);
   };
-  const claves = ["sxTema", "sxModo", "sxTemaVars", "sxOscuroVars"];
+  const claves = ["sxTema", "sxModo", "sxTemaVars", "sxOscuroVars", "sxContraste", "sxContrasteVars", "sxContrasteOscuroVars"];
   chrome.storage.local.get(claves).then((v) => { cfg = v; aplicar(); });
   chrome.storage.onChanged.addListener((c, area) => {
     if (area !== "local" || !claves.some((k) => k in c)) return;

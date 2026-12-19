@@ -2,7 +2,7 @@
 .sx-menu { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
 .sx-col-menu { flex: 1 1 440px; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 
-.sx-tarjeta { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px 10px 10px; }
+.sx-tarjeta { background: var(--panel); border: var(--bw) solid var(--line); border-radius: 20px; padding: 20px 10px 10px; }
 .sx-grupo { padding: 0 12px 8px; font: 700 13px var(--font); letter-spacing: .1em; color: var(--text-2); }
 
 a.sx-fila {

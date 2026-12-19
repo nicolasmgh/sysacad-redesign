@@ -55,3 +55,6 @@ input.sx-boton { -webkit-appearance: none; appearance: none; }
   .sx-app, body { background: #fff !important; }
   .sx-panel { border-color: #999; }
 }
+
+/* Alto contraste */
+html.sx-contraste .sx-alerta-ins .sx-alerta-icono { box-shadow: inset 0 0 0 2px currentColor; color: var(--err-tx); }

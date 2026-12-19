@@ -32,3 +32,6 @@ html[data-sysacad="error-login"] body:has(> .sx-login) > :not(.sx-login) { displ
 .sx-btn--sec .sx-anillo { border-color: color-mix(in srgb, var(--accent-deep) 30%, transparent); border-top-color: var(--accent-deep); }
 .sx-btn:disabled { filter: none; cursor: progress; }
 .sx-btn:disabled:not(.sx-cargando) { opacity: .6; }
+
+/* Alto contraste */
+html.sx-contraste .sx-btn--sec { box-shadow: inset 0 0 0 2px var(--accent-deep); }

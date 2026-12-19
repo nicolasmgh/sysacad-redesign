@@ -1,5 +1,5 @@
 /* ===== Cuenta y trámites: Contraseña, Boleto, Avisos ===== */
-.sx-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+.sx-panel { background: var(--panel); border: var(--bw) solid var(--line); border-radius: 20px; }
 .sx-pila { display: flex; flex-direction: column; gap: 24px; }
 
 /* Botones del diseño (.btn) */
@@ -58,3 +58,7 @@ input.sx-campo:focus { outline: none; border-color: var(--focus); background: va
 .sx-alerta-ins--ok .sx-alerta-icono { background: var(--l3) !important; }
 .sx-alerta-ins--ok .sx-alerta-icono svg { stroke: var(--accent-text) !important; stroke-width: 2.4 !important; }
 @media (max-width: 640px) { .sx-main--aviso { padding-top: 40px; } .sx-alerta-ins h2 { font-size: 26px; } }
+
+/* Alto contraste */
+html.sx-contraste .sx-boton { border-width: 2px; }
+html.sx-contraste input.sx-campo { border-color: var(--text); }
