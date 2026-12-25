@@ -9,7 +9,7 @@ Extensión para navegadores basados en Chromium que cambia el diseño del SYSACA
 
 - Nuevo diseño para login, menú, materias, estado académico, exámenes, notas, correlatividades, trámites e inscripciones.
 - Modo claro, oscuro o según el sistema.
-- Color Verde o Personal, con 12 colores para elegir.
+- Temas Verde, Aero, Clásico o Personal, con 12 colores para elegir.
 - Interruptor para volver al SYSACAD original en cualquier momento.
 - Aviso cuando hay una versión nueva.
 
@@ -103,4 +103,4 @@ Para publicar una versión: subir `version` en `manifest.json`, pushear y crear 
 
 Código bajo licencia [MIT](LICENSE).
 
-Proyecto independiente, no oficial. El nombre, logos e imágenes de la UTN pertenecen a la Universidad Tecnológica Nacional. La tipografía Red Hat Display se distribuye bajo licencia SIL Open Font License.
+Proyecto independiente, no oficial. El nombre, logos e imágenes de la UTN pertenecen a la Universidad Tecnológica Nacional. Las tipografías Red Hat Display, Comic Neue y Nunito se distribuyen bajo licencia SIL Open Font License.

@@ -25,6 +25,9 @@
   margin-top: 36px; font: 900 36px/1 var(--font); letter-spacing: .01em; color: var(--accent-text);
 }
 
+/* Solo del Aero (styles/aero.css) */
+#sx-carga .sx-burbujas, #sx-carga .brillo { display: none; }
+
 /* Clásico: logo 3D de costado en lugar del contorno */
 @keyframes sx-relleno-loop { 0% { clip-path: inset(100% 0 0 0); opacity: 1 } 60%, 80% { clip-path: inset(0 0 0 0); opacity: 1 } 100% { clip-path: inset(0 0 0 0); opacity: 0 } }
 #sx-carga .sx-sim3d { display: none; position: relative; height: 180px; aspect-ratio: 240 / 286; }

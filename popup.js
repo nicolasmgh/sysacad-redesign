@@ -36,9 +36,9 @@ let persActual = SX_PERS_DEFECTO;
 let modoActual = "sistema";
 let contrasteActual = false;
 const sistema = matchMedia("(prefers-color-scheme: dark)");
-// Con alto contraste el Clásico no aplica, así que el modo vuelve a contar
-const soloClaro = () => temaActual === "clasico" && !contrasteActual;
-const esOscuro = () => sxModoEfectivo(soloClaro() ? "clasico" : "", modoActual, sistema.matches) === "oscuro";
+// Con alto contraste el Clásico y el Aero no aplican, así que el modo vuelve a contar
+const soloClaro = () => sxSoloClaro(temaActual) && !contrasteActual;
+const esOscuro = () => sxModoEfectivo(soloClaro() ? temaActual : "", modoActual, sistema.matches) === "oscuro";
 const pintar = () => {
     const color = sxColorTema(temaActual, persActual);
     const P = sxPalette(color);
@@ -88,7 +88,7 @@ const guardar = () => {
     chrome.storage.local.set({
         sxTema: temaActual,
         sxPers: persActual,
-        sxTemaVars: verde ? null : temaActual === "clasico" ? sxVarsClasico() : sxVarsTema(color),
+        sxTemaVars: verde ? null : temaActual === "clasico" ? sxVarsClasico() : temaActual === "aero" ? sxVarsAero() : sxVarsTema(color),
         sxOscuroVars: verde ? null : sxVarsOscuro(color),
         sxContrasteVars: sxVarsContraste(color, false),
         sxContrasteOscuroVars: sxVarsContraste(color, true),
@@ -98,17 +98,20 @@ const guardar = () => {
 // Modo claro / oscuro / sistema
 const modos = [...document.querySelectorAll(".pp-modo")];
 const marcarModo = () => {
-    const clasico = soloClaro();
+    const fijo = soloClaro();
+    const nombre = SX_TEMAS.find((t) => t.id === temaActual)?.nombre;
     modos.forEach((b) => {
-        const sel = clasico
+        const sel = fijo
             ? b.dataset.modo === "claro"
             : b.dataset.modo === modoActual;
         b.setAttribute("aria-checked", String(sel));
         b.tabIndex = sel ? 0 : -1;
-        b.disabled = clasico;
+        b.disabled = fijo;
     });
-    $("nota-clasico").hidden = !clasico;
-    $("nota-contraste").hidden = !(temaActual === "clasico" && contrasteActual);
+    $("nota-claro").hidden = !fijo;
+    $("nota-claro").textContent = `El tema ${nombre} es solo claro.`;
+    $("nota-contraste").hidden = !(sxSoloClaro(temaActual) && contrasteActual);
+    $("nota-contraste").textContent = `Con alto contraste, el ${nombre} se ve como el tema normal.`;
 };
 const elegirModo = (modo) => {
     modoActual = modo;
@@ -237,6 +240,63 @@ if (!SX_CONTRASTE_LISTO) {
         chrome.storage.local.set({ sxContraste: contrasteActual });
     });
 }
+
+$("sw").addEventListener("click", async () => {
+    const on = $("sw").getAttribute("aria-checked") !== "true";
+    pintarEstado(on);
+    await chrome.storage.local.set({ sxActivo: on }); // el service worker registra/quita los scripts y recarga las pestañas
+});
+
+const mayor = (a, b) => {
+    const x = String(a).split(".").map(Number),
+        y = String(b).split(".").map(Number);
+    for (let i = 0; i < Math.max(x.length, y.length); i++)
+        if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    return false;
+};
+let urlRelease = null;
+$("update-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    if (urlRelease) abrir(urlRelease)(e);
+});
+const mostrarUpdate = (sxRelease) => {
+    const hay = !!sxRelease && mayor(sxRelease.version, version);
+    if (hay) {
+        $("update-version").textContent = sxRelease.version;
+        urlRelease = sxRelease.url;
+    }
+    $("update").hidden = !hay;
+    return hay;
+};
+
+// Buscar actualizaciones a mano (el service worker consulta GitHub)
+if (!repo) $("buscar").hidden = true;
+let aviso;
+$("buscar").addEventListener("click", async () => {
+    const b = $("buscar");
+    clearTimeout(aviso);
+    b.disabled = true;
+    b.classList.add("pp-girando");
+    $("version").textContent = "Buscando actualizaciones…";
+    let r;
+    try {
+        r = await chrome.runtime.sendMessage({ tipo: "chequear" });
+    } catch {
+        r = { ok: false };
+    }
+    const { sxRelease } = await chrome.storage.local.get("sxRelease");
+    const hay = mostrarUpdate(sxRelease);
+    b.disabled = false;
+    b.classList.remove("pp-girando");
+    $("version").textContent = !r?.ok
+        ? "No se pudo conectar"
+        : hay
+          ? "Hay una versión nueva"
+          : "Estás al día";
+    aviso = setTimeout(() => {
+        $("version").textContent = "Versión " + version;
+    }, 3000);
+});
 
 // Estado inicial
 chrome.storage.local

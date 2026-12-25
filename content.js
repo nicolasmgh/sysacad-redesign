@@ -13,9 +13,10 @@ const SX = {
   const aplicar = () => {
     // Por defecto se sigue al sistema, como en el diseño
     const { sxTema = "verde", sxModo = "sistema", sxTemaVars, sxOscuroVars, sxContraste = false, sxContrasteVars, sxContrasteOscuroVars } = cfg;
-    // Mismo criterio que el lienzo: el alto contraste pisa al Clásico, y el Clásico es solo claro
+    // Mismo criterio que el lienzo: el alto contraste pisa al Clásico y al Aero, que son solo claros
     const clasico = sxTema === "clasico" && !sxContraste;
-    const oscuro = !clasico && (sxModo === "oscuro" || (sxModo === "sistema" && sistema.matches));
+    const aero = sxTema === "aero" && !sxContraste;
+    const oscuro = !clasico && !aero && (sxModo === "oscuro" || (sxModo === "sistema" && sistema.matches));
     const st = html.style;
     for (let i = st.length - 1; i >= 0; i--) if (st[i].startsWith("--")) st.removeProperty(st[i]);
     // Verde usa los valores de base.css (claro en :root, oscuro en html.sx-oscuro); los demás, variables en línea.
@@ -25,6 +26,7 @@ const SX = {
     for (const [k, v] of Object.entries(vars)) st.setProperty(k, v);
     html.classList.toggle("sx-oscuro", oscuro);
     html.classList.toggle("sx-clasico", clasico);
+    html.classList.toggle("sx-aero", aero);
     html.classList.toggle("sx-contraste", !!sxContraste);
   };
   const claves = ["sxTema", "sxModo", "sxTemaVars", "sxOscuroVars", "sxContraste", "sxContrasteVars", "sxContrasteOscuroVars"];

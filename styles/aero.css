@@ -1,0 +1,121 @@
+/* ===== Tema Aero (solo claro) =====
+   Vidrio, brillos y burbujas del lienzo (.est-aero). Los colores planos llegan de content.js (sxVarsAero en tema.js).
+   Va último en la lista de background.js: pisa los estilos comunes. */
+html.sx-aero {
+  --font: "Nunito", system-ui, sans-serif;
+  --aero-boton: linear-gradient(180deg, #a3e9ff 0%, #3db6ec 46%, #108acf 54%, #52c6f3 100%);
+  --aero-boton-2: linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(208, 237, 255, .92));
+  --aero-agua: linear-gradient(180deg, #5fcbf8 0%, #1488d0 50%, #0a5ba5 100%);
+}
+
+/* Paneles de vidrio */
+html.sx-aero :is(.sx-barra, .sx-tarjeta, .sx-caja, .sx-panel, .sx-opt) {
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 10px 30px rgba(30, 110, 170, .16);
+}
+html.sx-aero .sx-barra { backdrop-filter: blur(14px); }
+
+/* Botones: principal (agua) y secundario (vidrio) */
+html.sx-aero :is(.sx-col input[type="submit"], .sx-btn:not(.sx-btn--sec), .sx-boton--pri) {
+  background: var(--aero-boton); border: 1px solid #0b74b3; border-radius: 999px; color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 60, 110, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), 0 3px 10px rgba(0, 90, 150, .3);
+}
+html.sx-aero :is(.sx-boton:not(.sx-boton--pri), .sx-btn--sec, a.sx-salir) {
+  background: var(--aero-boton-2); border: 1px solid rgba(30, 130, 195, .5); border-radius: 999px; color: #0c5f95;
+  text-shadow: none; box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(0, 90, 150, .14);
+}
+html.sx-aero :is(.sx-boton, a.sx-salir):hover { filter: brightness(.95); }
+/* Enviando: el texto original del botón queda transparente, también su sombra */
+html.sx-aero .sx-col form.sx-enviando input[type="submit"] { color: transparent; text-shadow: none; }
+html.sx-aero .sx-enviando-txt { text-shadow: 0 1px 1px rgba(0, 60, 110, .45); }
+
+/* Barra y banner */
+html.sx-aero .sx-sim-solido { background: var(--aero-agua); }
+/* El degradado azul es más fuerte que en el lienzo: con la foto real, el título y el subtítulo no llegaban al
+   contraste mínimo (3:1 y 4,5:1) sobre las cortinas y el cielo */
+html.sx-aero .sx-banner::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 40, 90, 0) 20%, rgba(0, 40, 90, .6) 58%, rgba(0, 40, 90, .75) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 9% 72%, rgba(255, 255, 255, .5) 0 16px, rgba(255, 255, 255, 0) 17px),
+    radial-gradient(circle at 17% 30%, rgba(255, 255, 255, .35) 0 9px, rgba(255, 255, 255, 0) 10px),
+    radial-gradient(circle at 63% 78%, rgba(255, 255, 255, .32) 0 24px, rgba(255, 255, 255, 0) 25px),
+    radial-gradient(circle at 76% 24%, rgba(255, 255, 255, .3) 0 12px, rgba(255, 255, 255, 0) 13px);
+}
+html.sx-aero .sx-banner-in { z-index: 2; }
+html.sx-aero .sx-banner-tit h1 { text-shadow: 0 2px 6px rgba(0, 50, 100, .35); }
+html.sx-aero .sx-banner-sub { text-shadow: 0 1px 2px rgba(0, 30, 70, .65), 0 3px 14px rgba(0, 30, 70, .45); }
+html.sx-aero a.sx-volver {
+  padding: 5px 14px 5px 10px; border-radius: 999px; background: rgba(0, 45, 95, .45); backdrop-filter: blur(8px); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+html.sx-aero .sx-progreso {
+  height: 6px; background: linear-gradient(180deg, #b5eeff, #22a6e6 50%, #0b6fb8);
+  box-shadow: 0 0 12px rgba(40, 170, 240, .75), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+/* Menú y tablas */
+html.sx-aero .sx-ico { background: linear-gradient(180deg, #fff, #cdeeff); box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(0, 80, 140, .2); }
+/* Encabezado fijo: casi opaco, para que las filas no se lean por debajo al scrollear */
+html.sx-aero .sx-tabla thead th { background: rgba(240, 250, 255, .96); }
+html.sx-aero .sx-tabla tr.sx-anio th, html.sx-aero .sx-tabla tr.sx-anio:hover th {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(196, 236, 255, .85));
+}
+html.sx-aero a.sx-lnk { color: #0c6aa6; }
+html.sx-aero .sx-chip { box-sizing: border-box; border: 1px solid; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 2px rgba(0, 40, 80, .1); }
+html.sx-aero .sx-chip--ok { background: linear-gradient(180deg, #ecfbdc, #cdeea6); color: #2f5d0e; border-color: rgba(90, 160, 40, .35); }
+html.sx-aero .sx-chip--reg { background: linear-gradient(180deg, #fff7dd, #ffe7a3); border-color: rgba(200, 150, 20, .35); }
+html.sx-aero .sx-chip--cur { background: linear-gradient(180deg, #eef8ff, #c9e7ff); border-color: rgba(40, 130, 200, .3); }
+html.sx-aero .sx-chip--mal { background: linear-gradient(180deg, #fff3f1, #ffd3ce); border-color: rgba(179, 38, 30, .3); }
+html.sx-aero .sx-cod2 { font-family: inherit; font-weight: 800; }
+
+/* Login y campos */
+html.sx-aero .sx-foto .sx-logo { filter: drop-shadow(0 6px 18px rgba(0, 40, 90, .55)); }
+html.sx-aero .sx-hoja { background: rgba(255, 255, 255, .35); backdrop-filter: blur(18px); }
+html.sx-aero :is(.sx-col input[type="text"], .sx-col input[type="password"], .sx-col select, input.sx-campo) {
+  border: 1px solid rgba(30, 130, 195, .35); box-shadow: inset 0 1px 3px rgba(0, 60, 110, .12);
+}
+html.sx-aero :is(.sx-col input[type="text"], .sx-col input[type="password"], .sx-col select, input.sx-campo):focus {
+  border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus), inset 0 1px 3px rgba(0, 60, 110, .12);
+}
+/* El fondo de los campos es translúcido: acá va opaco para tapar el celeste del autocompletado */
+html.sx-aero .sx-col input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #f3faff inset; }
+
+/* Pantalla de carga: el símbolo dentro de una burbuja, con burbujas que suben */
+@keyframes sx-flotar { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes sx-subir { 0% { transform: translateY(0) scale(.6); opacity: 0 } 12% { opacity: .9 } 100% { transform: translateY(-85vh) scale(1.1); opacity: 0 } }
+html.sx-aero #sx-carga { overflow: hidden; }
+html.sx-aero #sx-carga .sx-burbujas { display: block; position: absolute; inset: 0; }
+html.sx-aero #sx-carga .sx-burbuja {
+  position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: 250px; height: 250px; margin: -178px 0 0 -125px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .55), rgba(170, 225, 255, .28) 55%, rgba(60, 160, 230, .22) 100%);
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  box-shadow: inset 0 -18px 40px rgba(30, 140, 210, .25), inset 0 10px 24px rgba(255, 255, 255, .7), 0 18px 50px rgba(20, 110, 180, .25);
+  backdrop-filter: blur(6px); animation: sx-flotar 4s ease-in-out infinite;
+}
+html.sx-aero #sx-carga .sx-burbuja::after {
+  content: ""; position: absolute; left: 22%; top: 9%; width: 56%; height: 28%; border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0));
+}
+html.sx-aero #sx-carga .sx-burbujita {
+  position: absolute; bottom: -40px; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .85); opacity: 0;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .95) 0 18%, rgba(255, 255, 255, .35) 40%, rgba(120, 200, 250, .25) 100%);
+  animation: sx-subir linear infinite;
+}
+html.sx-aero #sx-carga .sx-sim { position: relative; animation: sx-flotar 4s ease-in-out infinite; }
+html.sx-aero #sx-carga .rell { fill: url(#sx-aero-agua); }
+html.sx-aero #sx-carga .brillo { display: inline; fill: url(#sx-aero-brillo); }
+html.sx-aero #sx-carga .trazo { stroke: #1386c8; }
+html.sx-aero #sx-carga .sx-carga-txt {
+  position: relative; margin-top: 72px; color: #0c5f95;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, .9), 0 4px 16px rgba(20, 120, 200, .35);
+}
+
+/* Imprimir el certificado: sin brillos ni sombras */
+@media print {
+  html.sx-aero .sx-banner::after { display: none; }
+  html.sx-aero .sx-panel { box-shadow: none; backdrop-filter: none; }
+  html.sx-aero .sx-banner-tit h1, html.sx-aero .sx-banner-sub { text-shadow: none; }
+}

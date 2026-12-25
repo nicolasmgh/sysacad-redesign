@@ -5,7 +5,7 @@ importScripts("config.js", "tema.js");
 const SX_CS = {
   id: "sysacad",
   matches: [SX_SITIO + "/*"],
-  css: ["styles/base.css", "styles/login.css", "styles/error-servidor.css", "styles/loader.css", "styles/interna.css", "styles/menu.css", "styles/carrera.css", "styles/tramites.css", "styles/inscripciones.css"],
+  css: ["styles/base.css", "styles/login.css", "styles/error-servidor.css", "styles/loader.css", "styles/interna.css", "styles/menu.css", "styles/carrera.css", "styles/tramites.css", "styles/inscripciones.css", "styles/aero.css"],
   js: ["loader.js", "content.js", "screens/marco.js", "screens/login.js", "screens/error-servidor.js", "screens/menu.js", "screens/carrera.js", "screens/tramites.js", "screens/inscripciones.js", "screens/barra.js"],
   runAt: "document_start",
   persistAcrossSessions: true,
