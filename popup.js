@@ -238,6 +238,63 @@ if (!SX_CONTRASTE_LISTO) {
     });
 }
 
+$("sw").addEventListener("click", async () => {
+    const on = $("sw").getAttribute("aria-checked") !== "true";
+    pintarEstado(on);
+    await chrome.storage.local.set({ sxActivo: on }); // el service worker registra/quita los scripts y recarga las pestañas
+});
+
+const mayor = (a, b) => {
+    const x = String(a).split(".").map(Number),
+        y = String(b).split(".").map(Number);
+    for (let i = 0; i < Math.max(x.length, y.length); i++)
+        if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    return false;
+};
+let urlRelease = null;
+$("update-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    if (urlRelease) abrir(urlRelease)(e);
+});
+const mostrarUpdate = (sxRelease) => {
+    const hay = !!sxRelease && mayor(sxRelease.version, version);
+    if (hay) {
+        $("update-version").textContent = sxRelease.version;
+        urlRelease = sxRelease.url;
+    }
+    $("update").hidden = !hay;
+    return hay;
+};
+
+// Buscar actualizaciones a mano (el service worker consulta GitHub)
+if (!repo) $("buscar").hidden = true;
+let aviso;
+$("buscar").addEventListener("click", async () => {
+    const b = $("buscar");
+    clearTimeout(aviso);
+    b.disabled = true;
+    b.classList.add("pp-girando");
+    $("version").textContent = "Buscando actualizaciones…";
+    let r;
+    try {
+        r = await chrome.runtime.sendMessage({ tipo: "chequear" });
+    } catch {
+        r = { ok: false };
+    }
+    const { sxRelease } = await chrome.storage.local.get("sxRelease");
+    const hay = mostrarUpdate(sxRelease);
+    b.disabled = false;
+    b.classList.remove("pp-girando");
+    $("version").textContent = !r?.ok
+        ? "No se pudo conectar"
+        : hay
+          ? "Hay una versión nueva"
+          : "Estás al día";
+    aviso = setTimeout(() => {
+        $("version").textContent = "Versión " + version;
+    }, 3000);
+});
+
 // Estado inicial
 chrome.storage.local
     .get(["sxActivo", "sxTema", "sxPers", "sxModo", "sxContraste", "sxRelease"])
