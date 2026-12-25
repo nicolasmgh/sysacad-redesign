@@ -2,6 +2,7 @@
 @font-face { font-family: "Red Hat Display"; font-weight: 500; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Red Hat Display"; font-weight: 700; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Bold.woff2") format("woff2"); }
 @font-face { font-family: "Comic Neue"; font-weight: 700; src: url("chrome-extension://__MSG_@@extension_id__/fonts/ComicNeue-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 200 1000; src: url("chrome-extension://__MSG_@@extension_id__/fonts/Nunito-Variable.woff2") format("woff2"); }
 @font-face { font-family: "Red Hat Display"; font-weight: 900; src: url("chrome-extension://__MSG_@@extension_id__/fonts/RedHatDisplay-Black.woff2") format("woff2"); }
 
 :root {

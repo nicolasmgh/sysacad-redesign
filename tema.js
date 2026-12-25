@@ -21,7 +21,7 @@ const SX_PERS_DEFECTO = "#8a56c2";
 
 const SX_TEMAS = [
     { id: "verde", nombre: "Verde", color: "#48b795", listo: true },
-    { id: "aero", nombre: "Aero", color: "#3fa7c9", listo: false },
+    { id: "aero", nombre: "Aero", color: "#3fa7c9", listo: true },
     { id: "personalizado", nombre: "Personal", color: null, listo: true }, // color: el elegido (sxPers)
     { id: "clasico", nombre: "Clásico", color: "#2747c9", listo: true },
 ];
@@ -204,6 +204,34 @@ const sxVarsClasico = () => {
     };
 };
 
+// Tema Aero (solo claro): cielo, pasto y paneles de vidrio. Valores del lienzo (engine(), estilo "aero").
+// Los brillos, botones y burbujas están en styles/aero.css (html.sx-aero).
+const sxVarsAero = () => {
+    const burbuja = (x, y, op, r) =>
+        `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,${op}) 0 ${r}px, rgba(255,255,255,0) ${r + 1}px)`;
+    return {
+        ...sxVarsTema(sxColorTema("aero")),
+        "--bg": [
+            burbuja(6, 18, 0.85, 34), burbuja(94, 12, 0.6, 22), burbuja(88, 62, 0.55, 46), burbuja(10, 78, 0.6, 28),
+            "linear-gradient(180deg, #bfe8ff 0%, #e9f8ff 32%, #f5fff0 70%, #bfe78c 100%)",
+        ].join(", "),
+        "--tint": "linear-gradient(180deg, rgba(90,190,245,.45) 0%, rgba(14,100,170,.8) 60%, rgba(6,64,122,.95) 100%)",
+        "--panel": "rgba(255,255,255,.62)",
+        "--field": "rgba(255,255,255,.72)",
+        "--l2": "rgba(255,255,255,.9)",
+        "--l4": "rgba(255,255,255,.45)",
+        "--hover": "rgba(255,255,255,.6)",
+        "--line": "rgba(255,255,255,.95)",
+        "--line-2": "rgba(90,160,200,.28)",
+        "--d4": "#0f5f93",
+        "--text": "#10324a",
+        "--text-2": "#3b5f75",
+        "--muted": "#4c7087",
+        "--ban-foto": ".75",
+        "--ban-sim": ".25",
+    };
+};
+
 // Alto contraste (página "5. Alto contraste" del lienzo): blanco y negro, con el acento solo en lo que es color de marca
 const sxVarsContraste = (color, oscuro) => {
     const N = oscuro ? "#000000" : "#ffffff", T = oscuro ? "#ffffff" : "#000000";
@@ -220,9 +248,10 @@ const sxVarsContraste = (color, oscuro) => {
     };
 };
 
-// El tema Clásico es solo claro
+// El Clásico y el Aero son solo claros
+const sxSoloClaro = (tema) => tema === "clasico" || tema === "aero";
 const sxModoEfectivo = (tema, modo, sistemaOscuro) =>
-    tema === "clasico"
+    sxSoloClaro(tema)
         ? "claro"
         : modo === "sistema"
           ? sistemaOscuro

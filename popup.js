@@ -36,9 +36,9 @@ let persActual = SX_PERS_DEFECTO;
 let modoActual = "sistema";
 let contrasteActual = false;
 const sistema = matchMedia("(prefers-color-scheme: dark)");
-// Con alto contraste el Clásico no aplica, así que el modo vuelve a contar
-const soloClaro = () => temaActual === "clasico" && !contrasteActual;
-const esOscuro = () => sxModoEfectivo(soloClaro() ? "clasico" : "", modoActual, sistema.matches) === "oscuro";
+// Con alto contraste el Clásico y el Aero no aplican, así que el modo vuelve a contar
+const soloClaro = () => sxSoloClaro(temaActual) && !contrasteActual;
+const esOscuro = () => sxModoEfectivo(soloClaro() ? temaActual : "", modoActual, sistema.matches) === "oscuro";
 const pintar = () => {
     const color = sxColorTema(temaActual, persActual);
     const P = sxPalette(color);
@@ -88,7 +88,7 @@ const guardar = () => {
     chrome.storage.local.set({
         sxTema: temaActual,
         sxPers: persActual,
-        sxTemaVars: verde ? null : temaActual === "clasico" ? sxVarsClasico() : sxVarsTema(color),
+        sxTemaVars: verde ? null : temaActual === "clasico" ? sxVarsClasico() : temaActual === "aero" ? sxVarsAero() : sxVarsTema(color),
         sxOscuroVars: verde ? null : sxVarsOscuro(color),
         sxContrasteVars: sxVarsContraste(color, false),
         sxContrasteOscuroVars: sxVarsContraste(color, true),
@@ -98,17 +98,20 @@ const guardar = () => {
 // Modo claro / oscuro / sistema
 const modos = [...document.querySelectorAll(".pp-modo")];
 const marcarModo = () => {
-    const clasico = soloClaro();
+    const fijo = soloClaro();
+    const nombre = SX_TEMAS.find((t) => t.id === temaActual)?.nombre;
     modos.forEach((b) => {
-        const sel = clasico
+        const sel = fijo
             ? b.dataset.modo === "claro"
             : b.dataset.modo === modoActual;
         b.setAttribute("aria-checked", String(sel));
         b.tabIndex = sel ? 0 : -1;
-        b.disabled = clasico;
+        b.disabled = fijo;
     });
-    $("nota-clasico").hidden = !clasico;
-    $("nota-contraste").hidden = !(temaActual === "clasico" && contrasteActual);
+    $("nota-claro").hidden = !fijo;
+    $("nota-claro").textContent = `El tema ${nombre} es solo claro.`;
+    $("nota-contraste").hidden = !(sxSoloClaro(temaActual) && contrasteActual);
+    $("nota-contraste").textContent = `Con alto contraste, el ${nombre} se ve como el tema normal.`;
 };
 const elegirModo = (modo) => {
     modoActual = modo;
